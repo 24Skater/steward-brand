@@ -1,0 +1,33 @@
+{
+  "$description": "Steward Present - Product Theme Overrides. Church presentation software, run by a volunteer from a booth in a dim room. It keeps ChMS's warm parchment so a church moving between products feels at home; the accent is teal so Present reads as its own product beside Display's violet. Borders and muted text are darker than ChMS's because the controller is used at arm's length in low light and its borders must clear 3:1.",
+
+  "semantic": {
+    "bg": "{color.neutral.warmSubtle}",
+    "surface": "{color.neutral.surface}",
+    "surfaceMuted": "{color.neutral.warmSurface}",
+
+    "fg": "#0D1B2E",
+    "border": "#B8A778",
+
+    "accent": "#0F766E",
+    "accentFg": "#FFFFFF",
+
+    "link": "{color.brand.blue}",
+    "focusRing": "{color.brand.blue}",
+
+    "muted": "#57647A",
+    "mutedFg": "#334155",
+
+    "success": "#15803D",
+
+    "fg-on-primary": "#0D1B2E",
+    "primary-hover": "{color.brand.goldDark}",
+    "surface-hover": "rgba(232, 184, 71, 0.08)",
+
+    "sidebar-bg": "#0D1B2E",
+    "sidebar-fg": "{color.neutral.warmSurface}",
+    "sidebar-border": "#1A2F4A",
+    "sidebar-active": "{color.brand.gold}",
+    "sidebar-active-fg": "#0D1B2E"
+  }
+}
