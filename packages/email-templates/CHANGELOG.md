@@ -1,5 +1,11 @@
 # @steward-apps/email-templates
 
+## 0.2.1
+
+### Patch Changes
+
+- bb0455b: Use the brand guide's Steward Navy, `#0D1B2E`.
+
 ## 0.2.0
 
 ### Minor Changes
