@@ -36,7 +36,7 @@ dark_. They are two independent axes and must not be conflated — see
 | CRM                         | `crm.json`        | `crm`                | Kingdom Gold `#E8B847` | Navy `#0D1B2E` |
 | Point of Sale               | `register.json`   | `register`           | Kingdom Gold `#E8B847` | Navy `#0D1B2E` |
 | Display (Signage)           | `display.json`    | `display`            | Kingdom Gold `#E8B847` | Navy `#0D1B2E` |
-| Table (Data grid)           | `table.json`      | `table`              | Kingdom Gold `#E8B847` | —              |
+| Table (Food orders)         | `table.json`      | `table`              | Kingdom Gold `#E8B847` | —              |
 | VBS (Vacation Bible School) | `vbs.json`        | `vbs`                | Kingdom Gold `#E8B847` | Navy `#0D1B2E` |
 | Website (Marketing)         | `website.json`    | `website`            | Kingdom Gold `#E8B847` | —              |
 
@@ -146,26 +146,19 @@ const PRODUCT_THEMES = [
 pnpm --filter @steward-apps/tokens build
 ```
 
-Check `dist/themes/my-product.css` for the `[data-product="my-product"]` block. Then add an example page:
+Check `dist/themes/my-product.css` for the `[data-product="my-product"]` block. Add the theme to the `exports` map in
+`packages/tokens/package.json`. A theme that builds but is not exported cannot be
+imported by any app.
 
-```bash
-cp examples/chms.html examples/my-product.html
-# Update the data-product value and page content
-```
+Then import it in `apps/docs/src/styles.css`, next to the others, and add an
+example screen: a component in `apps/docs/src/screens/my-product.tsx`
+and an entry in `apps/docs/src/exampleRegistry.ts` with `product: "my-product"`.
+Wrap the parts worth explaining in `<Feature id="…">` and describe each one in
+`notes`. The site's **Explain this screen** switch shows them.
 
-Then add the theme to the `exports` map in `packages/tokens/package.json` — a
-theme that builds but is not exported cannot be imported by any app.
+### 4. Check it
 
-### 4. Add a screenshot test
-
-In `tests/e2e/screenshots.spec.ts`, add light and dark entries:
-
-```typescript
-{ name: "my-product-light", path: "my-product.html" },
-{ name: "my-product-dark",  path: "my-product.html", dark: true },
-```
-
-Run `pnpm screenshots` to generate the baseline snapshots.
+Run `pnpm dev:docs` and open the example in light and dark, with Explain on.
 
 ---
 
@@ -200,14 +193,17 @@ between them. Load `tokens.css` and the theme from the same package version.
 
 ## Live Examples
 
-All product themes are demonstrated at the [brand guide](https://24skater.github.io/steward-brand/examples/):
+Each theme has a full example screen in the [brand kit](https://24skater.github.io/steward-brand/examples/):
 
-- [ChMS](https://24skater.github.io/steward-brand/examples/chms.html)
-- [Accounting](https://24skater.github.io/steward-brand/examples/accounting.html)
-- [CRM](https://24skater.github.io/steward-brand/examples/crm.html)
-- [Point of Sale](https://24skater.github.io/steward-brand/examples/pos.html)
-- [Website (Marketing)](https://24skater.github.io/steward-brand/examples/website.html)
-- [Auth Layout](https://24skater.github.io/steward-brand/examples/auth.html)
+- [Congregation](https://24skater.github.io/steward-brand/examples/congregation/)
+- [StewardPOS](https://24skater.github.io/steward-brand/examples/pos/)
+- [Table](https://24skater.github.io/steward-brand/examples/table/)
+- [VBS](https://24skater.github.io/steward-brand/examples/vbs/)
+- [Display](https://24skater.github.io/steward-brand/examples/display/)
+- [Accounting](https://24skater.github.io/steward-brand/examples/accounting/)
+- [CRM](https://24skater.github.io/steward-brand/examples/crm/)
+- [Website](https://24skater.github.io/steward-brand/examples/website/)
+- [Sign in](https://24skater.github.io/steward-brand/examples/sign-in/)
 
 ---
 

@@ -27,8 +27,22 @@ const write = async (path: string, file: string) => {
 for (const path of paths) await write(path, `${path}index.html`);
 await write("404", "404.html");
 
-// The earlier brand guide is linked from the README and npm, so its URLs keep working.
-cpSync(join(repoDir, "examples"), join(distDir, "examples"), { recursive: true });
+// The first examples were single files, and other sites link to them.
+const movedExamples = {
+  chms: "congregation",
+  pos: "pos",
+  accounting: "accounting",
+  crm: "crm",
+  website: "website",
+  auth: "sign-in",
+};
+for (const [from, to] of Object.entries(movedExamples)) {
+  writeFileSync(
+    join(distDir, `examples/${from}.html`),
+    `<!doctype html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url=${to}/"><link rel="canonical" href="${to}/"><a href="${to}/">This example moved</a>`
+  );
+}
+
 cpSync(join(repoDir, "assets"), join(distDir, "assets"), { recursive: true });
 
 console.log(`Prerendered ${paths.length + 1} pages.`);

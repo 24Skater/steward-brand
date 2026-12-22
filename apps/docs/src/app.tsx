@@ -4,15 +4,19 @@ import {
   componentPath,
   components,
   componentsPage,
+  examplesPage,
   releasesPage,
   type PageEntry,
 } from "./registry";
+import { examplePath, examples as exampleEntries } from "./exampleRegistry";
+import type { ScreenModule } from "./pages/ExamplePage";
 import type { ComponentDoc } from "./types";
 
 type PageModule = { default: ComponentType };
 type ExampleModule = Record<string, ComponentType>;
 
 const exampleModules = import.meta.glob<ExampleModule>("./examples/*.tsx");
+const screenModules = import.meta.glob<ScreenModule>("./screens/*.tsx");
 const componentDocs = import.meta.glob<ComponentDoc>("./generated/components/*.json", {
   import: "default",
 });
@@ -29,6 +33,7 @@ const pageLoaders: Record<string, () => Promise<PageModule>> = {
   "foundations/voice/": () => import("./pages/Voice"),
   "foundations/themes/": () => import("./pages/Themes"),
   [componentsPage.path]: () => import("./pages/ComponentsIndex"),
+  [examplesPage.path]: () => import("./pages/ExamplesIndex"),
   [releasesPage.path]: () => import("./pages/Releases"),
 };
 
@@ -49,6 +54,16 @@ export async function loadPage(path: string): Promise<LoadedPage> {
   const meta = path === "" ? landing : allPages.find((page) => page.path === path);
   const load = pageLoaders[path];
   if (meta && load) return { Page: (await load()).default, meta };
+
+  const example = exampleEntries.find((entry) => examplePath(entry.slug) === path);
+  const loadScreen = example && screenModules[`./screens/${example.slug}.tsx`];
+  if (meta && loadScreen) {
+    const [{ ExamplePage }, screen] = await Promise.all([
+      import("./pages/ExamplePage"),
+      loadScreen(),
+    ]);
+    return { Page: () => <ExamplePage entry={example} screen={screen} />, meta };
+  }
 
   const entry = components.find((component) => componentPath(component.slug) === path);
   const loadExamples = entry && exampleModules[`./examples/${entry.slug}.tsx`];

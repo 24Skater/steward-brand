@@ -15,18 +15,7 @@ import { componentPath, foundationPages, groups, guidePages } from "../registry"
 import { href, REPO_URL } from "./href";
 import { Mark } from "./Mark";
 import { Search } from "./Search";
-
-function toggleTheme() {
-  const root = document.documentElement;
-  const theme = root.dataset.theme === "dark" ? "light" : "dark";
-  root.dataset.theme = theme;
-  document.body.dataset.theme = theme;
-  try {
-    localStorage.setItem("steward-theme", theme);
-  } catch {
-    // Storage can be blocked. The choice then lasts for this page only.
-  }
-}
+import { toggleTheme } from "./theme";
 
 /**
  * Menus and dialogs render into <body>, outside the panel that opened them.
@@ -53,6 +42,7 @@ function usePortalTheme() {
 const topLinks = [
   { label: "Foundations", path: "foundations/color/", section: "foundations/" },
   { label: "Components", path: "components/", section: "components/" },
+  { label: "Examples", path: "examples/", section: "examples/" },
   { label: "Releases", path: "releases/", section: "releases/" },
 ];
 
@@ -116,6 +106,7 @@ const Header = ({ current }: { current: string }) => (
 
       <a
         href={href()}
+        aria-label="Steward brand kit"
         className="flex items-center gap-2.5 rounded-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <Mark className="h-7 text-primary" />
@@ -169,7 +160,7 @@ const Footer = () => (
         Releases
       </a>
       <a className="hover:text-foreground" href={href("examples/")}>
-        App mockups
+        Examples
       </a>
       <a className="hover:text-foreground" href={`${REPO_URL}/issues`}>
         Report a problem
