@@ -111,7 +111,7 @@ These are the tokens each theme can customize. All others inherit from the base.
     "border": "#DDD0A8",
     "primary": "{color.brand.gold}",
     "primaryFg": "#0D1B2E",
-    "link": "{color.brand.goldDark}",
+    "link": "{color.brand.goldText}",
     "focusRing": "{color.brand.gold}",
     "sidebar-bg": "#0D1B2E",
     "sidebar-fg": "{color.neutral.warmSurface}",

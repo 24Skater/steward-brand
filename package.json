@@ -10,7 +10,7 @@
   "license": "MIT",
   "scripts": {
     "build": "pnpm -r build",
-    "test": "pnpm --filter @steward-apps/ui test",
+    "test": "pnpm -r test",
     "test:coverage": "pnpm --filter @steward-apps/ui test:coverage",
     "test:themes": "playwright test",
     "build:tokens": "pnpm --filter @steward-apps/tokens build",

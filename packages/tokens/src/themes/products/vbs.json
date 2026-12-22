@@ -12,10 +12,10 @@
     "accent": "#F97316",
     "accentFg": "#FFFFFF",
 
-    "link": "{color.brand.goldDark}",
+    "link": "{color.brand.goldText}",
     "focusRing": "#F97316",
 
-    "muted": "#6B7280",
+    "muted": "#5F6673",
     "mutedFg": "#374151",
 
     "fg-on-primary": "#0D1B2E",
