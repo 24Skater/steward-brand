@@ -1,3 +1,5 @@
+import { examplePath, examples } from "./exampleRegistry";
+
 export interface ComponentEntry {
   slug: string;
   title: string;
@@ -753,6 +755,13 @@ export const releasesPage: PageEntry = {
   keywords: "changelog version history updates",
 };
 
+export const examplesPage: PageEntry = {
+  path: "examples/",
+  title: "Examples",
+  description: "Whole app screens built from the components, with each part explained.",
+  keywords: "mockups templates screens apps demo blocks",
+};
+
 export const componentsPage: PageEntry = {
   path: "components/",
   title: "Components",
@@ -767,7 +776,9 @@ export const allPages: PageEntry[] = [
   ...guidePages,
   ...foundationPages,
   componentsPage,
+  examplesPage,
   releasesPage,
+  ...examples.map((example) => ({ ...example, path: examplePath(example.slug) })),
   ...components.map((c) => ({
     path: componentPath(c.slug),
     title: c.title,

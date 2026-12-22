@@ -60,6 +60,56 @@ html[data-theme="dark"] .site,
   --st-focusRing: #e8b847;
 }
 
+/* Outlines and numbers for the Explain switch. The nearest theme picks the color. */
+[data-theme="light"] {
+  --explain: #2563eb;
+  --explain-fg: #fff;
+}
+
+[data-theme="dark"] {
+  --explain: #e8b847;
+  --explain-fg: #0d1b2e;
+}
+
+.feature-ring {
+  position: absolute;
+  inset: -6px;
+  z-index: 20;
+  border: 2px dashed var(--explain);
+  border-radius: 0.75rem;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.feature-ring[data-active] {
+  border-style: solid;
+  border-width: 3px;
+  opacity: 1;
+  background: color-mix(in srgb, var(--explain) 9%, transparent);
+}
+
+.feature-mark {
+  position: absolute;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--explain-fg);
+  border-radius: 999px;
+  background: var(--explain);
+  color: var(--explain-fg);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.feature-mark:focus-visible,
+.feature-mark[aria-pressed="true"] {
+  outline: 3px solid var(--explain);
+  outline-offset: 2px;
+}
+
 /* The toggle draws both icons, so the server and browser markup match. */
 html[data-theme="light"] .only-dark,
 html[data-theme="dark"] .only-light {

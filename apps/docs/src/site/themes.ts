@@ -5,7 +5,7 @@ export const productNames: Record<string, { name: string; use: string }> = {
   crm: { name: "CRM", use: "Guests and follow-up" },
   register: { name: "StewardPOS", use: "Point of sale" },
   display: { name: "Display", use: "Signs and screens" },
-  table: { name: "Table", use: "Data-heavy screens" },
+  table: { name: "Table", use: "Food orders and the kitchen" },
   vbs: { name: "VBS", use: "Vacation Bible School" },
   website: { name: "Website", use: "Public pages" },
 };
