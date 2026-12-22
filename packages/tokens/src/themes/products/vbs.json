@@ -21,5 +21,10 @@
     "fg-on-primary": "#0D1B2E",
     "primary-hover": "{color.brand.goldDark}",
     "surface-hover": "rgba(249, 115, 22, 0.08)"
+  },
+
+  "dark": {
+    "accent": "#FB923C",
+    "accentFg": "{color.neutral-dark.subtle}"
   }
 }

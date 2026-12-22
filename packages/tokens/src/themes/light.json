@@ -15,7 +15,7 @@
     "accent": "{color.brand.navy}",
     "accentFg": "#FFFFFF",
 
-    "success": "{color.brand.emerald}",
+    "success": "#15803D",
     "successFg": "#FFFFFF",
     "warning": "{color.brand.amber}",
     "warningFg": "{color.neutral.ink}",
@@ -26,6 +26,11 @@
     "focusRing": "{color.brand.blue}",
 
     "muted": "{color.neutral.muted}",
-    "mutedFg": "{color.neutral.slate}"
+    "mutedFg": "{color.neutral.slate}",
+    "chart1": "#B97F08",
+    "chart2": "#2563EB",
+    "chart3": "#0E9F6E",
+    "chart4": "#7C5CD6",
+    "chart5": "#D9573F"
   }
 }

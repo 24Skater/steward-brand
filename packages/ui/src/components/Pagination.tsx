@@ -123,7 +123,7 @@ const PaginationButton = ({
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
       active
         ? "bg-primary text-primary-foreground"
-        : "border border-border bg-background text-foreground hover:bg-muted",
+        : "border border-border bg-background text-foreground hover:bg-surface-muted",
       disabled && "pointer-events-none opacity-40"
     )}
     {...props}

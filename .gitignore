@@ -9,6 +9,8 @@ build/
 !packages/tokens/build/
 .next/
 out/
+dist-ssr/
+apps/docs/src/generated/
 
 # IDE
 .idea/

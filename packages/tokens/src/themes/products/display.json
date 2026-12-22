@@ -20,7 +20,7 @@
 
     "success": "#15803D",
 
-    "fg-on-primary": "#1B2A41",
+    "fg-on-primary": "#0D1B2E",
     "primary-hover": "{color.brand.goldDark}",
     "surface-hover": "rgba(232, 184, 71, 0.08)",
 
@@ -29,5 +29,10 @@
     "sidebar-border": "#1A2F4A",
     "sidebar-active": "{color.brand.gold}",
     "sidebar-active-fg": "{color.brand.navy}"
+  },
+
+  "dark": {
+    "accent": "#A78BFA",
+    "accentFg": "{color.neutral-dark.subtle}"
   }
 }

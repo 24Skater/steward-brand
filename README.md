@@ -8,7 +8,7 @@
 
 <a href="https://github.com/24Skater/steward-brand/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/24Skater/steward-brand/ci.yml?style=flat-square&label=CI&labelColor=0D1B2E&color=E8B847" alt="CI"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-E8B847?style=flat-square&labelColor=0D1B2E" alt="MIT licence"></a>
-<a href="https://24skater.github.io/steward-brand/examples/"><img src="https://img.shields.io/badge/brand%20guide-live-6B7A8D?style=flat-square&labelColor=0D1B2E" alt="Live brand guide"></a>
+<a href="https://24skater.github.io/steward-brand/"><img src="https://img.shields.io/badge/brand%20kit-live-6B7A8D?style=flat-square&labelColor=0D1B2E" alt="Live brand kit site"></a>
 
 <br><br>
 
@@ -23,7 +23,7 @@
 **[What's in the box](#whats-in-the-box)** &nbsp;·&nbsp;
 **[Product themes](#product-themes)** &nbsp;·&nbsp;
 **[Brand guide](#brand-guide)** &nbsp;·&nbsp;
-**[Live demo](https://24skater.github.io/steward-brand/examples/)**
+**[Brand kit site](https://24skater.github.io/steward-brand/)**
 
 <br>
 
@@ -51,7 +51,9 @@
 
 ## Design System in Action
 
-The brand guide captures every token, component, and pattern in one place — with live light and dark mode:
+The **[brand kit site](https://24skater.github.io/steward-brand/)** has a page for every component, with live examples in light and dark, options, code and search. It also covers the foundations, product themes, [release history](https://24skater.github.io/steward-brand/releases/) and [how to use the kit for your own church](https://24skater.github.io/steward-brand/your-church/).
+
+The app mockups show it all put together:
 
 <table>
 <tr>
@@ -94,7 +96,7 @@ Six packages — one shared design language across every Steward product:
 | Package                                                     | npm                                                                                                                                                              | Contents                                                   | Key exports                                                     |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------------------- |
 | [`@steward-apps/tokens`](packages/tokens)                   | [![npm](https://img.shields.io/npm/v/@steward-apps/tokens?style=flat-square&color=0D1B2E)](https://www.npmjs.com/package/@steward-apps/tokens)                   | DTCG design tokens compiled to CSS variables, JS, and JSON | `tokens.css`, `tokens.js`, `themes/*.css`                       |
-| [`@steward-apps/ui`](packages/ui)                           | [![npm](https://img.shields.io/npm/v/@steward-apps/ui?style=flat-square&color=0D1B2E)](https://www.npmjs.com/package/@steward-apps/ui)                           | 25+ React components built on Radix UI + Tailwind v4       | `Button`, `Sidebar`, `Pagination`, `Combobox`, `AppSwitcher`, … |
+| [`@steward-apps/ui`](packages/ui)                           | [![npm](https://img.shields.io/npm/v/@steward-apps/ui?style=flat-square&color=0D1B2E)](https://www.npmjs.com/package/@steward-apps/ui)                           | 60+ React components built on Radix UI + Tailwind v4       | `Button`, `Sidebar`, `Pagination`, `Combobox`, `AppSwitcher`, … |
 | [`@steward-apps/icons`](packages/icons)                     | [![npm](https://img.shields.io/npm/v/@steward-apps/icons?style=flat-square&color=0D1B2E)](https://www.npmjs.com/package/@steward-apps/icons)                     | Ministry-specific SVG icon set                             | `GivingIcon`, `AttendanceIcon`, `PrayerIcon`, …                 |
 | [`@steward-apps/email-templates`](packages/email-templates) | [![npm](https://img.shields.io/npm/v/@steward-apps/email-templates?style=flat-square&color=0D1B2E)](https://www.npmjs.com/package/@steward-apps/email-templates) | Inline-style HTML email templates                          | `welcomeEmail`, `receiptEmail`, `passwordResetEmail`            |
 | [`@steward-apps/eslint-config`](packages/eslint-config)     | [![npm](https://img.shields.io/npm/v/@steward-apps/eslint-config?style=flat-square&color=0D1B2E)](https://www.npmjs.com/package/@steward-apps/eslint-config)     | Shared ESLint configuration                                | `base`, `react`                                                 |
@@ -382,7 +384,9 @@ export function AppSidebar({ path }: { path: string }) {
 ```
 
 <details>
-<summary>Full component reference (25+ components)</summary>
+<summary>Core component reference</summary>
+
+Every component, with examples: [https://24skater.github.io/steward-brand/components/](https://24skater.github.io/steward-brand/components/)
 
 **Layout**
 
@@ -615,6 +619,7 @@ Pre-built SVG favicons live in `assets/favicon/`. Copy them to your `public/` di
 ```bash
 pnpm build            # Build all packages
 pnpm dev              # Watch all packages
+pnpm dev:docs         # Run the brand kit site locally
 pnpm typecheck        # Type-check all packages
 pnpm lint             # Lint all packages
 pnpm format           # Format with Prettier
@@ -639,10 +644,10 @@ pnpm screenshots
 pnpm screenshots:compare
 ```
 
-| Suite                | Framework                | Coverage                                                                                             |
-| -------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------- |
-| Component unit tests | Vitest + Testing Library | 55 tests across Spinner · Breadcrumb · Pagination · Sidebar · Combobox · CurrencyInput · AppSwitcher |
-| Visual regression    | Playwright               | 14 screenshots — 7 pages × light + dark                                                              |
+| Suite                | Framework                | Coverage                                 |
+| -------------------- | ------------------------ | ---------------------------------------- |
+| Component unit tests | Vitest + Testing Library | 80+ tests in `packages/ui/src/__tests__` |
+| Visual regression    | Playwright               | 14 screenshots — 7 pages × light + dark  |
 
 ### Adding a Component
 
@@ -656,8 +661,12 @@ touch packages/ui/src/components/MyComponent.tsx
 # 3. Add unit tests
 touch packages/ui/src/__tests__/MyComponent.test.tsx
 
-# 4. Verify
-pnpm --filter @steward-apps/ui build
+# 4. Give it a page on the brand kit site (the docs build fails without one)
+# → describe it in apps/docs/src/registry.ts
+touch apps/docs/src/examples/my-component.tsx
+
+# 5. Verify
+pnpm build
 pnpm test
 ```
 
@@ -720,8 +729,6 @@ For major changes — new components, theme architecture, token naming — open 
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/logo/steward-mark-light.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/logo/steward-mark.svg">
   <img alt="Steward" src="assets/logo/steward-mark.svg" width="36">
 </picture>
 

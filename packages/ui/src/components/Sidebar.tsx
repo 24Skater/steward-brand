@@ -88,7 +88,7 @@ const SidebarSectionTitle = ({ children, className }: SidebarSectionTitleProps) 
   <p
     className={cn(
       "mb-1 px-3 text-[10px] font-semibold uppercase tracking-widest",
-      "text-[var(--st-sidebar-muted,rgba(245,238,216,0.45))]",
+      "text-[var(--st-sidebar-muted,rgba(245,238,216,0.6))]",
       className
     )}
   >

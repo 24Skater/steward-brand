@@ -9,7 +9,7 @@
 export const emailTheme = {
   colors: {
     // Brand
-    navy: "#1B2A41",
+    navy: "#0D1B2E",
     blue: "#2563EB",
     emerald: "#16A34A",
     amber: "#F59E0B",

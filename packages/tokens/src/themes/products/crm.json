@@ -9,7 +9,7 @@
     "fg": "#1C1917",
     "border": "#E7E5E4",
 
-    "accent": "{color.brand.emerald}",
+    "accent": "#15803D",
     "accentFg": "#FFFFFF",
 
     "link": "{color.brand.goldDark}",
@@ -29,5 +29,10 @@
     "sidebar-hover": "rgba(232, 184, 71, 0.1)",
     "sidebar-active": "{color.brand.gold}",
     "sidebar-active-fg": "#0D1B2E"
+  },
+
+  "dark": {
+    "accent": "#34D399",
+    "accentFg": "{color.neutral-dark.subtle}"
   }
 }

@@ -61,7 +61,7 @@ import tokens from "@steward-apps/tokens/json";
 
 **Brand Colors:**
 
-- `navy` - Primary brand color (#1B2A41)
+- `navy` - Primary brand color (#0D1B2E)
 - `blue` - Action/CTA color (#2563EB)
 - `emerald` - Success color (#16A34A)
 - `amber` - Warning color (#F59E0B)
