@@ -1,0 +1,11 @@
+{
+  "extends": "@steward-apps/tsconfig/react.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@steward-apps/ui": ["../../packages/ui/src/index.ts"],
+      "@steward-apps/icons": ["../../packages/icons/src/index.tsx"]
+    }
+  },
+  "include": ["src", "scripts", "vite.config.ts"]
+}

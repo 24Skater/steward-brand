@@ -1,0 +1,96 @@
+@import "@fontsource-variable/inter";
+@import "@steward-apps/ui/styles";
+@import "@steward-apps/tokens/themes/accounting";
+@import "@steward-apps/tokens/themes/chms";
+@import "@steward-apps/tokens/themes/crm";
+@import "@steward-apps/tokens/themes/display";
+@import "@steward-apps/tokens/themes/register";
+@import "@steward-apps/tokens/themes/table";
+@import "@steward-apps/tokens/themes/vbs";
+@import "@steward-apps/tokens/themes/website";
+
+@config "../../../packages/ui/tailwind/tailwind.preset.js";
+@source "../../../packages/ui/src";
+
+:root {
+  --st-font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/*
+ * The site itself wears parchment and navy. Example panels set data-theme again,
+ * which puts the plain Steward tokens back.
+ */
+html[data-theme="light"] .site {
+  --st-bg: #faf7f2;
+  --st-surface: #fffdf9;
+  --st-surfaceMuted: #f3ecdc;
+  --st-fg: #0d1b2e;
+  --st-border: #e3d9c0;
+  --st-muted: #5d6b7d;
+  --st-mutedFg: #46566b;
+  --st-link: #7a5a10;
+  --st-accent: #0d1b2e;
+  --st-accentFg: #f5eed8;
+}
+
+html[data-theme="dark"] .site,
+.site-night {
+  --st-bg: #0b1626;
+  --st-surface: #12213a;
+  --st-surfaceMuted: #182a47;
+  --st-fg: #f5eed8;
+  --st-border: #263a59;
+  --st-muted: #8c9aab;
+  --st-mutedFg: #b4bfcc;
+  --st-link: #e8b847;
+  --st-primary: #e8b847;
+  --st-focusRing: #e8b847;
+}
+
+/* The toggle draws both icons, so the server and browser markup match. */
+html[data-theme="light"] .only-dark,
+html[data-theme="dark"] .only-light {
+  display: none;
+}
+
+.hero-title {
+  font-family: var(--st-font-display);
+  font-size: clamp(2.75rem, 1.4rem + 5.2vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.section-title {
+  font-family: var(--st-font-display);
+  font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.shiki {
+  overflow-x: auto;
+  padding: 1.25rem;
+  font-family: var(--st-font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  background: #0b1626 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
