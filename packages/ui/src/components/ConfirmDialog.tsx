@@ -24,16 +24,6 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
-  const handleCancel = () => {
-    onCancel?.();
-    onOpenChange(false);
-  };
-
-  const handleConfirm = () => {
-    onConfirm();
-    onOpenChange(false);
-  };
-
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
@@ -45,9 +35,10 @@ export function ConfirmDialog({
           )}
         />
         <AlertDialog.Content
+          onEscapeKeyDown={() => onCancel?.()}
           className={cn(
             "fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%]",
-            "rounded-lg bg-surface p-6 shadow-lg",
+            "max-h-dvh overflow-y-auto rounded-lg bg-surface p-6 shadow-lg",
             "data-[state=open]:animate-in data-[state=closed]:animate-out",
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
@@ -65,7 +56,7 @@ export function ConfirmDialog({
           <div className="mt-6 flex justify-end gap-3">
             <AlertDialog.Cancel asChild>
               <button
-                onClick={handleCancel}
+                onClick={onCancel && (() => onCancel())}
                 className={cn(
                   "inline-flex items-center justify-center rounded-md px-4 py-2 text-small font-medium",
                   "border border-border bg-surface text-foreground",
@@ -79,7 +70,7 @@ export function ConfirmDialog({
 
             <AlertDialog.Action asChild>
               <button
-                onClick={handleConfirm}
+                onClick={() => onConfirm()}
                 className={cn(
                   "inline-flex items-center justify-center rounded-md px-4 py-2 text-small font-medium",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",

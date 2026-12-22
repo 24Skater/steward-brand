@@ -2,6 +2,7 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import type * as EntryServer from "../src/entry-server";
 
 const docsDir = fileURLToPath(new URL("..", import.meta.url));
 const repoDir = join(docsDir, "../..");
@@ -9,12 +10,14 @@ const distDir = join(docsDir, "dist");
 
 const { render, paths } = (await import(
   pathToFileURL(join(docsDir, "dist-ssr/entry-server.js")).href
-)) as typeof import("../src/entry-server");
+)) as typeof EntryServer;
 
 const template = readFileSync(join(distDir, "index.html"), "utf8");
 
 const write = async (path: string, file: string) => {
   const { head, app } = await render(path);
+  if (path !== "404" && head.includes("<title>Page not found"))
+    throw new Error(`"${path}" is listed but has no page. Add its loader to src/app.tsx`);
   const target = join(distDir, file);
   mkdirSync(dirname(target), { recursive: true });
   // Replacer functions, because "$&" in page text would otherwise be expanded.

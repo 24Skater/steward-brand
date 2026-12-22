@@ -61,7 +61,7 @@ const NavigationMenu = ({
     <ul className={cn("flex gap-1", orientation === "vertical" ? "flex-col" : "items-center")}>
       {items.map((item) => (
         <li key={item.label}>
-          {item.items ? (
+          {item.items?.length ? (
             <DropdownMenu>
               <DropdownMenuTrigger
                 className={cn(

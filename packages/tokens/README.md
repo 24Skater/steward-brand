@@ -45,8 +45,8 @@ console.log(tokens.color.brand.blue); // "#2563EB"
 console.log(tokens.typography.fontSize.body); // "16px"
 
 // Access semantic tokens by theme
-console.log(semanticTokens.light.primary); // "#2563EB"
-console.log(semanticTokens.dark.primary); // "#3B82F6"
+console.log(semanticTokens.light.primary); // "#E8B847"
+console.log(semanticTokens.dark.primary); // "#E8B847"
 ```
 
 ### JSON
@@ -61,8 +61,9 @@ import tokens from "@steward-apps/tokens/json";
 
 **Brand Colors:**
 
-- `navy` - Primary brand color (#0D1B2E)
-- `blue` - Action/CTA color (#2563EB)
+- `gold` - Primary brand color (#E8B847)
+- `navy` - Sidebars and text on gold (#0D1B2E)
+- `blue` - Links and information (#2563EB)
 - `emerald` - Success color (#16A34A)
 - `amber` - Warning color (#F59E0B)
 - `red` - Danger/error color (#DC2626)
@@ -144,13 +145,14 @@ The tokens automatically support dark mode via the `.dark` class or `[data-theme
 
 ## shadcn/ui Compatibility
 
-For shadcn/ui compatibility, the tokens also export standard CSS variable names:
+Tokens are also written without the `--st-` prefix, in kebab case: `--primary`, `--primary-fg`, `--secondary`, `--border` and so on. shadcn/ui names some of them differently, so map those yourself:
 
 ```css
---background, --foreground
---primary, --primary-foreground
---secondary, --secondary-foreground
-/* etc. */
+:root {
+  --background: var(--st-bg);
+  --foreground: var(--st-fg);
+  --primary-foreground: var(--st-primaryFg);
+}
 ```
 
 ## Building

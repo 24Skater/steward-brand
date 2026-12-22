@@ -10,10 +10,10 @@
     "border": "#E5D8B0",
 
     "accent": "#F97316",
-    "accentFg": "#FFFFFF",
+    "accentFg": "#0D1B2E",
 
     "link": "{color.brand.goldText}",
-    "focusRing": "#F97316",
+    "focusRing": "#C2410C",
 
     "muted": "#5F6673",
     "mutedFg": "#374151",

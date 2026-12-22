@@ -88,9 +88,34 @@ const AppSwitcher = ({
   const [open, setOpen] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement>(null);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const menuRef = React.useRef<HTMLDivElement>(null);
 
   const current = apps.find((app) => app.key === currentAppKey);
   const hasSomewhereToGo = apps.some((app) => app.key !== currentAppKey);
+
+  const getItems = () => [
+    ...(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []),
+  ];
+
+  const handleMenuKeyDown = (e: React.KeyboardEvent) => {
+    const items = getItems();
+    const index = items.indexOf(document.activeElement as HTMLElement);
+    const targets: Record<string, number> = {
+      ArrowDown: (index + 1) % items.length,
+      ArrowUp: (index - 1 + items.length) % items.length,
+      Home: 0,
+      End: items.length - 1,
+    };
+    const target = targets[e.key];
+    if (e.key === "Tab") setOpen(false);
+    if (target === undefined) return;
+    e.preventDefault();
+    items[target]?.focus();
+  };
+
+  React.useEffect(() => {
+    if (open) getItems()[0]?.focus();
+  }, [open]);
 
   React.useEffect(() => {
     if (!open) return;
@@ -125,7 +150,8 @@ const AppSwitcher = ({
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={label}
+        // Starts with the visible text, so voice control users can say what they see.
+        aria-label={current ? `${current.name}, ${label}` : label}
         onClick={() => setOpen((wasOpen) => !wasOpen)}
         className={cn(
           "inline-flex h-9 items-center gap-2 rounded-md border border-input bg-background px-3 text-sm font-medium",
@@ -146,7 +172,9 @@ const AppSwitcher = ({
 
       {open && (
         <div
+          ref={menuRef}
           role="menu"
+          onKeyDown={handleMenuKeyDown}
           aria-label={label}
           className={cn(
             "absolute z-50 mt-1 min-w-64 rounded-md border border-border bg-popover p-1 text-popover-foreground shadow-md",
@@ -191,6 +219,7 @@ const AppSwitcher = ({
               <a
                 key={app.key}
                 role="menuitem"
+                tabIndex={-1}
                 href={app.href}
                 onClick={() => setOpen(false)}
                 className={cn(
@@ -204,6 +233,7 @@ const AppSwitcher = ({
               <span
                 key={app.key}
                 role="menuitem"
+                tabIndex={-1}
                 aria-current={isCurrent ? "true" : undefined}
                 aria-disabled={isCurrent ? undefined : "true"}
                 className={cn(shared, isCurrent ? "bg-accent/50" : "cursor-not-allowed opacity-60")}
@@ -218,6 +248,7 @@ const AppSwitcher = ({
               <span role="none" className="my-1 block h-px bg-border" />
               <a
                 role="menuitem"
+                tabIndex={-1}
                 href={manageHref}
                 onClick={() => setOpen(false)}
                 className="flex w-full items-center rounded-sm px-2 py-2 text-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground"

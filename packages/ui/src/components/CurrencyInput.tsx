@@ -7,8 +7,9 @@ export interface CurrencyInputProps extends Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "onChange" | "value" | "type"
 > {
-  /** Numeric value in cents (integer) or dollars (float). Default unit is "dollars". */
+  /** The amount, such as 12.5 for $12.50. Negative amounts can be typed when `min` is negative. */
   value?: number;
+  /** Runs with the typed amount when the user leaves the field or presses Enter. */
   onChange?: (value: number) => void;
   /** Currency symbol displayed as a prefix. Default "$". */
   symbol?: string;
@@ -25,10 +26,43 @@ function formatDisplay(value: number, decimals: number, locale: string): string 
   });
 }
 
-function parseRaw(raw: string): number {
-  const cleaned = raw.replace(/[^0-9.]/g, "");
-  const parsed = parseFloat(cleaned);
+interface LocaleMarks {
+  /** Between whole and part, such as "," in "12,50" */
+  decimal: string;
+  /** Between thousands, such as "." in "1.234" */
+  group?: string;
+  /** Zero to nine, for locales that do not write them 0-9 */
+  digits: string[];
+}
+
+function marksOf(locale: string): LocaleMarks {
+  const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
+  const digit = new Intl.NumberFormat(locale, { useGrouping: false });
+  return {
+    decimal: parts.find((part) => part.type === "decimal")?.value ?? ".",
+    group: parts.find((part) => part.type === "group")?.value,
+    digits: Array.from({ length: 10 }, (_, i) => digit.format(i)),
+  };
+}
+
+/** Keeps 0-9, both decimal marks, and a leading minus when negatives are allowed. */
+function cleanRaw(raw: string, { decimal, digits }: LocaleMarks, allowNegative: boolean): string {
+  const kept = [...raw.replace(/\u2212/g, "-")]
+    .map((char) => (digits.includes(char) ? String(digits.indexOf(char)) : char))
+    .filter((char) => /[0-9.-]/.test(char) || char === decimal)
+    .join("");
+  return kept.replace(allowNegative ? /(?!^)-/g : /-/g, "");
+}
+
+function parseRaw(raw: string, { decimal, group }: LocaleMarks): number {
+  // Where "." groups thousands, "1.234" is 1234. "12.50" can only be a price from a number pad.
+  const dotGroups = group === "." && (raw.includes(decimal) || /^-?\d{1,3}(\.\d{3})+$/.test(raw));
+  const parsed = parseFloat((dotGroups ? raw.replace(/\./g, "") : raw).replace(decimal, "."));
   return isNaN(parsed) ? 0 : parsed;
+}
+
+function toRaw(value: number, { decimal }: LocaleMarks): string {
+  return value === 0 ? "" : String(value).replace(".", decimal);
 }
 
 const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
@@ -42,37 +76,50 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
       className,
       onBlur,
       onFocus,
+      onKeyDown,
       disabled,
       ...props
     },
     ref
   ) => {
     const [focused, setFocused] = React.useState(false);
-    const [raw, setRaw] = React.useState(String(value));
+    const [raw, setRaw] = React.useState("");
+    // Passing through the field must not report an amount nobody typed.
+    const edited = React.useRef(false);
+    const marks = React.useMemo(() => marksOf(locale), [locale]);
 
+    // Enter saves without leaving the field, so the form can change the amount meanwhile.
     React.useEffect(() => {
-      if (!focused) {
-        setRaw(formatDisplay(value, decimals, locale));
-      }
-    }, [value, focused, decimals, locale]);
+      if (!edited.current) setRaw(toRaw(value, marks));
+    }, [value, marks]);
+
+    const commit = () => {
+      if (!edited.current) return;
+      edited.current = false;
+      onChange?.(parseRaw(raw, marks));
+    };
 
     const handleFocus = (e: React.FocusEvent<HTMLInputElement>) => {
       setFocused(true);
-      setRaw(value === 0 ? "" : String(value));
+      setRaw(toRaw(value, marks));
       onFocus?.(e);
     };
 
     const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
       setFocused(false);
-      const parsed = parseRaw(raw);
-      setRaw(formatDisplay(parsed, decimals, locale));
-      onChange?.(parsed);
+      commit();
       onBlur?.(e);
     };
 
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+      onKeyDown?.(e);
+      // Enter submits a form without leaving the field first.
+      if (e.key === "Enter") commit();
+    };
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-      const next = e.target.value.replace(/[^0-9.]/g, "");
-      setRaw(next);
+      edited.current = true;
+      setRaw(cleanRaw(e.target.value, marks, value < 0 || Number(props.min) < 0));
     };
 
     return (
@@ -95,6 +142,7 @@ const CurrencyInput = React.forwardRef<HTMLInputElement, CurrencyInputProps>(
           onChange={handleChange}
           onFocus={handleFocus}
           onBlur={handleBlur}
+          onKeyDown={handleKeyDown}
           disabled={disabled}
           className={cn(
             "flex h-10 w-full rounded-md border border-input bg-background",

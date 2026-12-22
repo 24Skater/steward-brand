@@ -12,6 +12,7 @@ import {
   emailFooterStyles,
   inlineStyles,
 } from "./shared/email-theme.js";
+import { escapeHtml, safeImageUrl, safeUrl } from "./shared/escape.js";
 
 export interface WelcomeEmailProps {
   /** Organization name */
@@ -60,10 +61,10 @@ export function welcomeEmail(props: WelcomeEmailProps): string {
         <tr>
           <td style="${inlineStyles({ padding: `${emailTheme.spacing.md} 0` })}">
             <h3 style="${inlineStyles({ margin: "0 0 4px", fontSize: emailTheme.fontSizes.body, fontWeight: "600", color: emailTheme.colors.navy })}">
-              ${feature.title}
+              ${escapeHtml(feature.title)}
             </h3>
             <p style="${inlineStyles({ margin: "0", fontSize: emailTheme.fontSizes.small, color: emailTheme.colors.slate })}">
-              ${feature.description}
+              ${escapeHtml(feature.description)}
             </p>
           </td>
         </tr>
@@ -78,7 +79,7 @@ export function welcomeEmail(props: WelcomeEmailProps): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Welcome to ${organizationName}</title>
+  <title>Welcome to ${escapeHtml(organizationName)}</title>
 </head>
 <body style="${emailWrapperStyles}">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="${emailWrapperStyles}">
@@ -88,7 +89,7 @@ export function welcomeEmail(props: WelcomeEmailProps): string {
           <!-- Header -->
           <tr>
             <td style="${emailHeaderStyles}">
-              ${logoUrl ? `<img src="${logoUrl}" alt="${organizationName}" height="40" style="display: block; margin-bottom: 16px;">` : ""}
+              ${logoUrl ? `<img src="${safeImageUrl(logoUrl)}" alt="${escapeHtml(organizationName)}" height="40" style="display: block; margin-bottom: 16px;">` : ""}
               <h1 style="${inlineStyles({ margin: "0", fontSize: emailTheme.fontSizes.h1, fontWeight: "600", color: emailTheme.colors.navy })}">
                 Welcome! 👋
               </h1>
@@ -99,18 +100,18 @@ export function welcomeEmail(props: WelcomeEmailProps): string {
           <tr>
             <td style="padding: ${emailTheme.spacing.md} 0;">
               <p style="${inlineStyles({ margin: "0 0 16px", fontSize: emailTheme.fontSizes.body })}">
-                Hi ${recipientName},
+                Hi ${escapeHtml(recipientName)},
               </p>
               <p style="${inlineStyles({ margin: "0 0 24px", fontSize: emailTheme.fontSizes.body })}">
-                ${welcomeMessage}
+                ${escapeHtml(welcomeMessage)}
               </p>
 
               <!-- CTA Button -->
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center" style="padding: ${emailTheme.spacing.lg} 0;">
-                    <a href="${ctaUrl}" style="${emailButtonStyles("primary")}">
-                      ${ctaText}
+                    <a href="${safeUrl(ctaUrl)}" style="${emailButtonStyles("primary")}">
+                      ${escapeHtml(ctaText)}
                     </a>
                   </td>
                 </tr>
@@ -140,10 +141,10 @@ export function welcomeEmail(props: WelcomeEmailProps): string {
           <tr>
             <td style="${emailFooterStyles}">
               <p style="margin: 0 0 8px;">
-                ${organizationName}
+                ${escapeHtml(organizationName)}
               </p>
-              ${organizationAddress ? `<p style="margin: 0 0 8px;">${organizationAddress}</p>` : ""}
-              ${supportEmail ? `<p style="margin: 0;">Need help? Contact us at <a href="mailto:${supportEmail}" style="color: ${emailTheme.colors.blue};">${supportEmail}</a></p>` : ""}
+              ${organizationAddress ? `<p style="margin: 0 0 8px;">${escapeHtml(organizationAddress)}</p>` : ""}
+              ${supportEmail ? `<p style="margin: 0;">Need help? Contact us at <a href="mailto:${escapeHtml(supportEmail)}" style="color: ${emailTheme.colors.blue};">${escapeHtml(supportEmail)}</a></p>` : ""}
             </td>
           </tr>
         </table>

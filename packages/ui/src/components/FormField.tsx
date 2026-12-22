@@ -51,8 +51,22 @@ export interface FormFieldProps {
  */
 const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
   ({ label, helpText, error, htmlFor, required, children, className }, ref) => {
-    const describedById = `${htmlFor}-description`;
-    const errorId = `${htmlFor}-error`;
+    const generatedId = React.useId();
+    const describedById = `${htmlFor ?? generatedId}-description`;
+    const errorId = `${htmlFor ?? generatedId}-error`;
+    const messageId = error ? errorId : helpText ? describedById : undefined;
+
+    // Screen readers only read the message out when the control itself points to it.
+    const control = React.Children.map(children, (child) => {
+      if (!htmlFor || !React.isValidElement<React.HTMLAttributes<HTMLElement>>(child)) return child;
+      if (child.props.id !== htmlFor) return child;
+      // An undefined prop would still replace the one the control sets itself.
+      return React.cloneElement(child, {
+        ...(messageId && { "aria-describedby": cn(child.props["aria-describedby"], messageId) }),
+        ...(error && { "aria-invalid": child.props["aria-invalid"] ?? true }),
+        ...(required && { "aria-required": child.props["aria-required"] ?? true }),
+      });
+    });
 
     return (
       <div ref={ref} className={cn("space-y-2", className)}>
@@ -60,9 +74,7 @@ const FormField = React.forwardRef<HTMLDivElement, FormFieldProps>(
           {label}
           {required && <span className="text-danger ml-1">*</span>}
         </Label>
-        <div aria-describedby={error ? errorId : helpText ? describedById : undefined}>
-          {children}
-        </div>
+        <div aria-describedby={messageId}>{control}</div>
         {helpText && !error && (
           <p id={describedById} className="text-sm text-muted">
             {helpText}

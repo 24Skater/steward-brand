@@ -19,6 +19,10 @@
         "$value": "#7A5A10",
         "$description": "Kingdom Gold Text - Links and other gold text on light backgrounds"
       },
+      "goldRing": {
+        "$value": "#A67C1A",
+        "$description": "Kingdom Gold Ring - Focus rings, visible on light pages and on navy"
+      },
       "blue": {
         "$value": "#2563EB",
         "$description": "Steward Blue - Links and interactive chrome (action color)"

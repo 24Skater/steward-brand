@@ -71,7 +71,7 @@ Maintain a minimum clear space equal to the width of the crossbar on all four si
 
 Kingdom Gold (`#E8B847`) on Steward Navy (`#0D1B2E`) meets **WCAG AA** at all text sizes. This is the primary brand contrast pair used on sidebar navigation and CTAs across all products.
 
-Do not use Kingdom Gold text on white or light backgrounds — the contrast ratio falls below AA. Use Gold Dark (`#C49B35`) instead, or place gold on navy.
+Do not use Kingdom Gold text on white or light backgrounds — the contrast ratio falls below AA. Use Gold Text (`#7A5A10`, `goldText`) instead, or place gold on navy.
 
 ---
 

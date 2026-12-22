@@ -12,25 +12,18 @@ pnpm add @steward-apps/ui @steward-apps/tokens
 
 ### 1. Import Styles
 
-Add the global styles to your app's root CSS file:
+Requires Tailwind CSS v4. Add this to your app's root CSS file:
 
 ```css
-/* app.css or globals.css */
+/* app.css */
 @import "@steward-apps/ui/styles";
-```
 
-Or import the tokens CSS directly and add your own Tailwind setup:
-
-```css
-@import "@steward-apps/tokens/dist/tokens.css";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind v4: load the preset, and scan the library for class names */
+@config "../tailwind.config.js";
+@source "../node_modules/@steward-apps/ui/dist";
 ```
 
 ### 2. Configure Tailwind
-
-Extend your Tailwind config with the Steward preset:
 
 ```js
 // tailwind.config.js
@@ -38,13 +31,10 @@ import stewardPreset from "@steward-apps/ui/tailwind.preset";
 
 export default {
   presets: [stewardPreset],
-  content: [
-    "./src/**/*.{js,ts,jsx,tsx}",
-    // Include @steward-apps/ui components in content
-    "./node_modules/@steward-apps/ui/dist/**/*.{js,ts,jsx,tsx}",
-  ],
 };
 ```
+
+The components are client components. In the Next.js App Router you can import them from any file. The helper functions, such as `cn` and `buttonVariants`, only run in files marked `"use client"`.
 
 ## Components
 

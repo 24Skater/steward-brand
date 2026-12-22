@@ -20,8 +20,7 @@
     "./styles": "./src/styles/globals.css",
     "./tailwind.preset": {
       "types": "./tailwind/tailwind.preset.d.ts",
-      "import": "./tailwind/tailwind.preset.js",
-      "require": "./tailwind/tailwind.preset.js"
+      "default": "./tailwind/tailwind.preset.js"
     }
   },
   "files": [
@@ -37,9 +36,7 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest run --coverage",
-    "clean": "rimraf dist",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "clean": "rimraf dist"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
@@ -57,13 +54,13 @@
     "@radix-ui/react-switch": "^1.1.2",
     "@radix-ui/react-tabs": "^1.1.2",
     "@radix-ui/react-toast": "^1.2.4",
+    "@steward-apps/tokens": "workspace:^",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.469.0",
     "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
-    "@steward-apps/tokens": "workspace:*",
     "@steward-apps/tsconfig": "workspace:*",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",

@@ -56,6 +56,8 @@ export default function YourChurch() {
   --st-primary: ${color};
   --st-primaryFg: ${text};
   --st-focusRing: ${color};
+  --st-sidebar-active: ${color};
+  --st-sidebar-active-fg: ${text};
 }`;
 
   return (

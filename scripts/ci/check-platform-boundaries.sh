@@ -21,7 +21,7 @@ SOURCE_GLOBS="--include=*.ts --include=*.tsx --include=*.js --include=*.jsx
 --include=*.sql --include=*.sh --include=*.css"
 
 EXCLUDES="--exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.next
---exclude-dir=dist --exclude-dir=build --exclude-dir=coverage
+--exclude-dir=dist --exclude-dir=coverage
 --exclude-dir=playwright-report --exclude-dir=test-results
 --exclude=pnpm-lock.yaml --exclude=package-lock.json
 --exclude=check-platform-boundaries.sh"

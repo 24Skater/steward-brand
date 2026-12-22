@@ -78,16 +78,15 @@ These are the tokens each theme can customize. All others inherit from the base.
 
 ### Sidebar
 
-| Token                        | Purpose                    |
-| ---------------------------- | -------------------------- |
-| `--st-sidebar-bg`            | Sidebar background         |
-| `--st-sidebar-fg`            | Sidebar text               |
-| `--st-sidebar-muted`         | Sidebar secondary text     |
-| `--st-sidebar-border`        | Sidebar internal border    |
-| `--st-sidebar-active-bg`     | Active nav item background |
-| `--st-sidebar-active-fg`     | Active nav item text       |
-| `--st-sidebar-hover-bg`      | Nav item hover             |
-| `--st-sidebar-section-label` | Section heading text       |
+| Token                    | Purpose                             |
+| ------------------------ | ----------------------------------- |
+| `--st-sidebar-bg`        | Sidebar background                  |
+| `--st-sidebar-fg`        | Sidebar text                        |
+| `--st-sidebar-muted`     | Section headings and secondary text |
+| `--st-sidebar-border`    | Sidebar internal border             |
+| `--st-sidebar-active`    | Active nav item background          |
+| `--st-sidebar-active-fg` | Active nav item text                |
+| `--st-sidebar-hover`     | Nav item hover                      |
 
 ---
 
@@ -112,41 +111,24 @@ These are the tokens each theme can customize. All others inherit from the base.
     "primary": "{color.brand.gold}",
     "primaryFg": "#0D1B2E",
     "link": "{color.brand.goldText}",
-    "focusRing": "{color.brand.gold}",
+    "focusRing": "{color.brand.goldRing}",
     "sidebar-bg": "#0D1B2E",
     "sidebar-fg": "{color.neutral.warmSurface}",
-    "sidebar-active-bg": "rgba(232, 184, 71, 0.15)",
-    "sidebar-active-fg": "{color.brand.gold}"
+    "sidebar-active": "{color.brand.gold}",
+    "sidebar-active-fg": "#0D1B2E"
   }
 }
 ```
 
 Only include tokens that differ from the base. Inheriting is explicit — if you don't list it, the base value applies.
 
-### 2. Register it in the build script
-
-Open `packages/tokens/build-tokens.ts` and add your product to the themes array:
-
-```typescript
-const PRODUCT_THEMES = [
-  "chms",
-  "accounting",
-  "crm",
-  "register",
-  "table",
-  "vbs",
-  "website",
-  "my-product", // ← add here
-];
-```
-
-### 3. Build and verify
+### 2. Build and verify
 
 ```bash
 pnpm --filter @steward-apps/tokens build
 ```
 
-Check `dist/themes/my-product.css` for the `[data-product="my-product"]` block. Add the theme to the `exports` map in
+The build picks up every file in that folder. Check `dist/themes/my-product.css` for the `[data-product="my-product"]` block. Add the theme to the `exports` map in
 `packages/tokens/package.json`. A theme that builds but is not exported cannot be
 imported by any app.
 
@@ -156,7 +138,7 @@ and an entry in `apps/docs/src/exampleRegistry.ts` with `product: "my-product"`.
 Wrap the parts worth explaining in `<Feature id="…">` and describe each one in
 `notes`. The site's **Explain this screen** switch shows them.
 
-### 4. Check it
+### 3. Check it
 
 Run `pnpm dev:docs` and open the example in light and dark, with Explain on.
 

@@ -1,6 +1,5 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "../utils";
 
 export interface CarouselProps {
   /** Names the carousel for screen readers */

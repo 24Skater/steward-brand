@@ -13,7 +13,7 @@
     "accentFg": "#FFFFFF",
 
     "link": "{color.brand.goldText}",
-    "focusRing": "{color.brand.gold}",
+    "focusRing": "{color.brand.goldRing}",
 
     "muted": "#6F6863",
     "mutedFg": "#44403C",

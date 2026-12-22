@@ -11,7 +11,7 @@ export interface PaginationProps {
   currentPage: number;
   /** Called when the user selects a page */
   onPageChange: (page: number) => void;
-  /** Max page buttons to show before collapsing to ellipsis. Default 7. */
+  /** Page buttons to show on each side of the current one. Default 1. */
   siblingCount?: number;
   className?: string;
 }
@@ -56,7 +56,7 @@ const Pagination = ({
       className={cn("flex items-center gap-1", className)}
     >
       <PaginationButton
-        onClick={() => onPageChange(currentPage - 1)}
+        onClick={() => onPageChange(Math.min(currentPage - 1, totalPages))}
         disabled={currentPage <= 1}
         aria-label="Go to previous page"
       >

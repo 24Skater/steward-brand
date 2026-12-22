@@ -40,7 +40,7 @@ export interface ListItemProps {
   trailing?: React.ReactNode;
   /** Makes the row a link */
   href?: string;
-  /** Makes the row a button */
+  /** Makes the row a button, or runs when a row with `href` is followed */
   onClick?: () => void;
   /** Pass true or false when rows can be picked. Leave out for plain actions. */
   selected?: boolean;
@@ -77,7 +77,7 @@ const ListItem = ({
   return (
     <li className={cn("flex items-center", selected && "bg-primary/10", className)}>
       {href ? (
-        <a href={href} aria-current={selected || undefined} className={row}>
+        <a href={href} onClick={onClick} aria-current={selected || undefined} className={row}>
           {content}
         </a>
       ) : onClick ? (

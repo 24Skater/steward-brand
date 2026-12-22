@@ -17,13 +17,13 @@ const apps: AppSwitcherApp[] = [
 const congregation = apps[0] as AppSwitcherApp;
 
 const open = async () => {
-  await userEvent.click(screen.getByRole("button", { name: "Switch application" }));
+  await userEvent.click(screen.getByRole("button", { name: /Switch application/ }));
 };
 
 describe("AppSwitcher", () => {
   it("names the current application on the trigger", () => {
     render(<AppSwitcher apps={apps} currentAppKey="table" />);
-    expect(screen.getByRole("button", { name: "Switch application" })).toHaveTextContent("Table");
+    expect(screen.getByRole("button", { name: /Switch application/ })).toHaveTextContent("Table");
   });
 
   it("keeps the menu closed until asked", () => {
@@ -119,7 +119,7 @@ describe("AppSwitcher", () => {
         manageHref="https://app.example.org"
       />
     );
-    expect(screen.getByRole("button", { name: "Switch application" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Switch application/ })).toBeInTheDocument();
   });
 
   it("closes on Escape and returns focus to the trigger", async () => {
@@ -130,7 +130,7 @@ describe("AppSwitcher", () => {
     await userEvent.keyboard("{Escape}");
 
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Switch application" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: /Switch application/ })).toHaveFocus();
   });
 
   it("closes when a click lands outside it", async () => {
@@ -150,7 +150,7 @@ describe("AppSwitcher", () => {
     // A church opening an application it is not entitled to should still get a
     // usable switcher rather than a blank trigger.
     render(<AppSwitcher apps={apps} currentAppKey="nope" />);
-    expect(screen.getByRole("button", { name: "Switch application" })).toHaveTextContent(
+    expect(screen.getByRole("button", { name: /Switch application/ })).toHaveTextContent(
       "Switch application"
     );
   });
