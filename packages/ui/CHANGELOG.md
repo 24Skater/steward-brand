@@ -1,5 +1,32 @@
 # @steward-apps/ui
 
+## 1.5.0
+
+### Minor Changes
+
+- f4a5b3a: Add the components a full brand kit needs, each with a page on the new brand kit site:
+
+  - **Inputs:** Autocomplete, ButtonGroup, RadioGroup, SearchBar, Slider, SpeedDial, ToggleGroup
+  - **Navigation:** AppBar, Drawer, NavigationMenu, Stepper
+  - **Data display:** Chat, Chip, Divider, List, TextLink, Typography
+  - **Feedback:** Backdrop, Snackbar
+  - **Surfaces and layout:** Accordion, Box, Carousel, Container, Grid, Stack
+  - **Charts:** BarChart, DonutChart, LineChart, Sparkline, StatCard
+  - **Brand moments:** Marquee, NumberTicker, Pattern, SpotlightCard
+
+### Patch Changes
+
+- f4a5b3a: Fix problems found while documenting every component:
+
+  - Combobox works with the arrow keys, Enter and Escape, and returns focus to its button.
+  - Progress puts `aria-label` on the progress bar itself, and has a name when none is given.
+  - The Progress track and Skeleton are visible on the page background. They were the same color as it.
+  - Checkbox is square again and its edge is easier to see. The small radius had made it a circle, like a radio button.
+  - Alert text and Sidebar section titles have enough contrast to read.
+  - Pagination buttons show a hover color.
+  - `cn` no longer drops a type-scale class such as `text-h1` next to a text color.
+  - The Tailwind preset includes the `popover` and `input` colors that components already used, plus `chart-1` to `chart-5` and `font-display`.
+
 ## 1.3.0
 
 ### Minor Changes
