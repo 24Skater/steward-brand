@@ -31,6 +31,7 @@ const textPairs = [
   ...["fg", "muted", "mutedFg", "link"].flatMap((text) =>
     ["bg", "surface", "surfaceMuted"].map((on) => [text, on] as const)
   ),
+  ["fg-on-primary", "primary-hover"],
   ["sidebar-fg", "sidebar-bg"],
   ["sidebar-muted", "sidebar-bg"],
   ["sidebar-active-fg", "sidebar-active"],

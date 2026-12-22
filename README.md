@@ -645,7 +645,7 @@ pnpm format           # Format with Prettier
 # Unit tests — Vitest + Testing Library
 pnpm test
 
-# With coverage report (threshold: 80%)
+# With coverage report (threshold: 95%)
 pnpm test:coverage
 
 # Interactive test UI

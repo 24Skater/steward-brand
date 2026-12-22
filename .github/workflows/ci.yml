@@ -50,6 +50,7 @@ jobs:
           cache: 'pnpm'
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      - run: pnpm --filter @steward-apps/ui test:coverage
 
   boundaries:
     name: Platform Boundaries
