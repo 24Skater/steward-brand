@@ -53,15 +53,15 @@
 
 The **[brand kit site](https://24skater.github.io/steward-brand/)** has a page for every component, with live examples in light and dark, options, code and search. Its [examples](https://24skater.github.io/steward-brand/examples/) are whole app screens with a switch that explains each part. It also covers the foundations, product themes, [release history](https://24skater.github.io/steward-brand/releases/) and [how to use the kit for your own church](https://24skater.github.io/steward-brand/your-church/).
 
-The app mockups show it all put together:
+The Congregation example, in light and dark:
 
 <table>
 <tr>
 <td width="50%">
-<img src="tests/screenshots/screenshots.spec.ts-snapshots/brand-guide-light-chromium-win32.png" alt="Brand Guide — Light mode" />
+<img src="assets/screenshots/congregation-light-1280x720.png" alt="Congregation dashboard in light mode" />
 </td>
 <td width="50%">
-<img src="tests/screenshots/screenshots.spec.ts-snapshots/brand-guide-dark-chromium-win32.png" alt="Brand Guide — Dark mode" />
+<img src="assets/screenshots/congregation-dark-1280x720.png" alt="Congregation dashboard in dark mode" />
 </td>
 </tr>
 <tr>
@@ -75,10 +75,10 @@ The auth layout ships as a composable React component — drop it in and both th
 <table>
 <tr>
 <td width="50%">
-<img src="tests/screenshots/screenshots.spec.ts-snapshots/auth-light-chromium-win32.png" alt="Auth Layout — Light mode" />
+<img src="assets/screenshots/sign-in-light-1280x720.png" alt="Sign-in page in light mode" />
 </td>
 <td width="50%">
-<img src="tests/screenshots/screenshots.spec.ts-snapshots/auth-dark-chromium-win32.png" alt="Auth Layout — Dark mode" />
+<img src="assets/screenshots/sign-in-dark-1280x720.png" alt="Sign-in page in dark mode" />
 </td>
 </tr>
 <tr>
@@ -152,21 +152,21 @@ One token foundation, six product surfaces. Each theme scopes a handful of CSS v
 <table>
 <tr>
 <td width="50%">
-<img src="tests/screenshots/screenshots.spec.ts-snapshots/chms-light-chromium-win32.png" alt="ChMS — Church Management" />
+<img src="assets/screenshots/congregation-light-1280x720.png" alt="Congregation theme" />
 <p align="center"><strong>ChMS</strong> &nbsp;—&nbsp; <sub>Warm navy · parchment · Kingdom Gold</sub></p>
 </td>
 <td width="50%">
-<img src="tests/screenshots/screenshots.spec.ts-snapshots/accounting-light-chromium-win32.png" alt="Accounting" />
-<p align="center"><strong>Accounting</strong> &nbsp;—&nbsp; <sub>Cool slate · blue accent</sub></p>
+<img src="assets/screenshots/accounting-light-1280x720.png" alt="Accounting theme" />
+<p align="center"><strong>Accounting</strong> &nbsp;—&nbsp; <sub>Cool slate · Kingdom Gold</sub></p>
 </td>
 </tr>
 <tr>
 <td width="50%">
-<img src="tests/screenshots/screenshots.spec.ts-snapshots/crm-light-chromium-win32.png" alt="CRM" />
-<p align="center"><strong>CRM</strong> &nbsp;—&nbsp; <sub>Warm stone · emerald accent</sub></p>
+<img src="assets/screenshots/crm-light-1280x720.png" alt="CRM theme" />
+<p align="center"><strong>CRM</strong> &nbsp;—&nbsp; <sub>Warm stone · Kingdom Gold</sub></p>
 </td>
 <td width="50%">
-<img src="tests/screenshots/screenshots.spec.ts-snapshots/pos-light-chromium-win32.png" alt="Point of Sale" />
+<img src="assets/screenshots/pos-light-1280x720.png" alt="Point of sale theme" />
 <p align="center"><strong>Point of Sale</strong> &nbsp;—&nbsp; <sub>High-contrast · transaction-focused</sub></p>
 </td>
 </tr>
@@ -175,12 +175,12 @@ One token foundation, six product surfaces. Each theme scopes a handful of CSS v
 <table>
 <tr>
 <td width="50%">
-<img src="tests/screenshots/screenshots.spec.ts-snapshots/website-light-chromium-win32.png" alt="Website / Marketing" />
+<img src="assets/screenshots/website-light-1280x720.png" alt="Website theme" />
 <p align="center"><strong>Website</strong> &nbsp;—&nbsp; <sub>Full brand parchment</sub></p>
 </td>
 <td width="50%">
-<img src="tests/screenshots/screenshots.spec.ts-snapshots/chms-dark-chromium-win32.png" alt="ChMS — Dark mode" />
-<p align="center"><strong>ChMS</strong> &nbsp;—&nbsp; <sub>Dark mode</sub></p>
+<img src="assets/screenshots/vbs-light-1280x720.png" alt="VBS theme" />
+<p align="center"><strong>VBS</strong> &nbsp;—&nbsp; <sub>Warm and bright · for summer volunteers</sub></p>
 </td>
 </tr>
 </table>
@@ -637,17 +637,14 @@ pnpm test:coverage
 # Interactive test UI
 pnpm --filter @steward-apps/ui test:ui
 
-# Screenshot baseline — captures new / updates changed
-pnpm screenshots
-
-# Visual regression — diffs against baseline
-pnpm screenshots:compare
+# Product themes in light and dark, in a real browser (needs pnpm build:tokens)
+pnpm test:themes
 ```
 
 | Suite                | Framework                | Coverage                                 |
 | -------------------- | ------------------------ | ---------------------------------------- |
 | Component unit tests | Vitest + Testing Library | 80+ tests in `packages/ui/src/__tests__` |
-| Visual regression    | Playwright               | 14 screenshots — 7 pages × light + dark  |
+| Product themes       | Playwright               | Light and dark in `tests/e2e`            |
 
 ### Adding a Component
 

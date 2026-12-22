@@ -31,6 +31,7 @@ pnpm-debug.log*
 
 # Testing
 coverage/
+tests/results/
 .nyc_output/
 
 # Turbo
