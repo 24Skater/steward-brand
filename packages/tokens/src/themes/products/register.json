@@ -9,10 +9,10 @@
     "fg": "#111827",
     "border": "#D1D5DB",
 
-    "link": "{color.brand.goldDark}",
+    "link": "{color.brand.goldText}",
     "focusRing": "{color.brand.gold}",
 
-    "muted": "#6B7280",
+    "muted": "#636A78",
     "mutedFg": "#374151",
 
     "fg-on-primary": "#0D1B2E",
@@ -21,7 +21,7 @@
 
     "sidebar-bg": "#111827",
     "sidebar-fg": "#F9FAFB",
-    "sidebar-muted": "rgba(249, 250, 251, 0.45)",
+    "sidebar-muted": "rgba(249, 250, 251, 0.6)",
     "sidebar-border": "#1F2937",
     "sidebar-hover": "rgba(232, 184, 71, 0.1)",
     "sidebar-active": "{color.brand.gold}",

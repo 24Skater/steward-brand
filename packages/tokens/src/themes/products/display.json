@@ -12,7 +12,7 @@
     "accent": "#7C3AED",
     "accentFg": "#FFFFFF",
 
-    "link": "{color.brand.blue}",
+    "link": "#1D4ED8",
     "focusRing": "{color.brand.blue}",
 
     "muted": "#57647A",

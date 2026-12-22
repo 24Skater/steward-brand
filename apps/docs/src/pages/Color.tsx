@@ -10,6 +10,7 @@ const brandColors = [
   { name: "Kingdom Gold", hex: brand.gold, use: "The main action. One per view.", big: true },
   { name: "Steward Navy", hex: brand.navy, use: "Sidebars, heroes and dark covers.", big: true },
   { name: "Gold Dark", hex: brand.goldDark, use: "Hover on gold." },
+  { name: "Gold Text", hex: brand.goldText, use: "Links and gold text on light." },
   { name: "Emerald", hex: brand.emerald, use: "StewardPOS, and large marks." },
   { name: "Amber", hex: brand.amber, use: "Needs a look." },
   { name: "Red", hex: brand.red, use: "Errors and deleting." },

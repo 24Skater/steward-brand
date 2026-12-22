@@ -34,7 +34,7 @@ export default function LoginPage() {
         footer={
           <>
             Don&apos;t have an account?{" "}
-            <a href="/signup" className="font-medium text-primary hover:underline">
+            <a href="/signup" className="font-medium text-link hover:underline">
               Create one
             </a>
           </>
@@ -56,7 +56,7 @@ export default function LoginPage() {
           label="Password"
           htmlFor="password"
           aside={
-            <a href="/forgot-password" className="text-primary hover:underline">
+            <a href="/forgot-password" className="text-link hover:underline">
               Forgot password?
             </a>
           }

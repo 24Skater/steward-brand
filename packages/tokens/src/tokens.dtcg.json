@@ -15,6 +15,10 @@
         "$value": "#C49A2E",
         "$description": "Kingdom Gold Dark - Hover state for gold surfaces"
       },
+      "goldText": {
+        "$value": "#7A5A10",
+        "$description": "Kingdom Gold Text - Links and other gold text on light backgrounds"
+      },
       "blue": {
         "$value": "#2563EB",
         "$description": "Steward Blue - Links and interactive chrome (action color)"
