@@ -50,11 +50,11 @@ Maintain a minimum clear space equal to the width of the crossbar on all four si
 
 ### Semantic Colors
 
-| Name    | Hex       | Token          | Role                        |
-| ------- | --------- | -------------- | --------------------------- |
-| Emerald | `#16A34A` | `--st-success` | Success states              |
-| Amber   | `#F59E0B` | `--st-warning` | Warnings                    |
-| Red     | `#DC2626` | `--st-danger`  | Errors, destructive actions |
+| Name  | Hex       | Token          | Role                        |
+| ----- | --------- | -------------- | --------------------------- |
+| Green | `#15803D` | `--st-success` | Success states              |
+| Amber | `#F59E0B` | `--st-warning` | Warnings                    |
+| Red   | `#DC2626` | `--st-danger`  | Errors, destructive actions |
 
 ### Neutrals
 

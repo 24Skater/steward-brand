@@ -71,6 +71,10 @@ function generateCSS(): string {
     " */",
     "",
     ':root, [data-theme="light"] {',
+    "  /* Switches for product themes: the active one is unset, the other is empty. */",
+    "  --st-if-light: initial;",
+    "  --st-if-dark: ;",
+    "",
   ];
 
   lines.push("  /* Brand Colors */");
@@ -157,6 +161,9 @@ function generateCSS(): string {
   lines.push("");
 
   lines.push('.dark, [data-theme="dark"] {');
+  lines.push("  --st-if-light: ;");
+  lines.push("  --st-if-dark: initial;");
+  lines.push("");
 
   lines.push("  /* Neutral Colors (Dark) */");
   for (const [key, token] of Object.entries(tokens.color["neutral-dark"])) {
@@ -178,7 +185,7 @@ function generateCSS(): string {
   return lines.join("\n");
 }
 
-function generateTypeScript(): string {
+function generateJavaScript(): string {
   const lines: string[] = [
     "/**",
     " * Steward Design Tokens",
@@ -257,9 +264,8 @@ function generateTypeScript(): string {
   }
   lines.push("  },");
 
-  lines.push("} as const;");
+  lines.push("};");
   lines.push("");
-  lines.push("export type Tokens = typeof tokens;");
   lines.push("");
 
   lines.push("export const semanticTokens = {");
@@ -275,9 +281,8 @@ function generateTypeScript(): string {
     lines.push(`    ${key}: "${value}",`);
   }
   lines.push("  },");
-  lines.push("} as const;");
+  lines.push("};");
   lines.push("");
-  lines.push("export type SemanticTokens = typeof semanticTokens;");
   lines.push("");
 
   return lines.join("\n");
@@ -459,6 +464,12 @@ function generateDTS(): string {
   return lines.join("\n");
 }
 
+/** A light value and a dark value in one declaration, picked by the nearest theme. */
+function themeSwitch(light: string, dark: string | undefined): string {
+  if (dark === undefined || dark === light) return light;
+  return `var(--st-if-light, ${light}) var(--st-if-dark, ${dark})`;
+}
+
 function generateProductThemes(): void {
   const productsDir = join(srcDir, "themes/products");
   const themeOutDir = join(distDir, "themes");
@@ -485,9 +496,12 @@ function generateProductThemes(): void {
     ];
 
     for (const [key, value] of Object.entries(productTheme.semantic ?? {})) {
-      const resolved = (value as string).startsWith("{")
-        ? resolveReference(value as string, tokens)
-        : (value as string);
+      // Dark mode wins over the product theme, unless the product has its own dark value.
+      const darkRef = productTheme.dark?.[key] ?? darkTheme.semantic[key];
+      const resolved = themeSwitch(
+        resolveReference(value as string, tokens),
+        darkRef && resolveReference(darkRef, tokens)
+      );
       lines.push(`  --st-${key}: ${resolved};`);
       lines.push(`  --${toKebabCase(key)}: ${resolved};`);
     }
@@ -506,8 +520,8 @@ const css = generateCSS();
 writeFileSync(join(distDir, "tokens.css"), css);
 console.log("  ✓ Generated tokens.css");
 
-const ts = generateTypeScript();
-writeFileSync(join(distDir, "tokens.js"), ts);
+const js = generateJavaScript();
+writeFileSync(join(distDir, "tokens.js"), js);
 console.log("  ✓ Generated tokens.js");
 
 const dts = generateDTS();

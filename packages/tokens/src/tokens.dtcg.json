@@ -6,7 +6,7 @@
     "$type": "color",
 
     "brand": {
-      "navy": { "$value": "#1B2A41", "$description": "Steward Navy - Accent/sidebar color" },
+      "navy": { "$value": "#0D1B2E", "$description": "Steward Navy - Accent/sidebar color" },
       "gold": {
         "$value": "#E8B847",
         "$description": "Kingdom Gold - Brand primary (surfaces only; use dark text on gold)"

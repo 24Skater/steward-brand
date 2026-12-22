@@ -85,7 +85,7 @@ Create a `site.webmanifest` file:
       "type": "image/png"
     }
   ],
-  "theme_color": "#1B2A41",
+  "theme_color": "#0D1B2E",
   "background_color": "#FFFFFF",
   "display": "standalone"
 }
@@ -95,6 +95,6 @@ Create a `site.webmanifest` file:
 
 | Element      | Color             |
 | ------------ | ----------------- |
-| Background   | `#1B2A41` (Navy)  |
+| Background   | `#0D1B2E` (Navy)  |
 | Accent       | `#2563EB` (Blue)  |
 | Icon on dark | `#FFFFFF` (White) |

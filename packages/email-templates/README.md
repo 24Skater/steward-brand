@@ -96,7 +96,7 @@ const buttonStyle = emailButtonStyles("primary");
 
 **Colors:**
 
-- `navy`: #1B2A41 (primary brand)
+- `navy`: #0D1B2E (primary brand)
 - `blue`: #2563EB (action/links)
 - `emerald`: #16A34A (success)
 - `amber`: #F59E0B (warning)
