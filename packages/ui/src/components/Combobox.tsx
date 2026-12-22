@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Check, ChevronsUpDown, Search } from "lucide-react";
 import { cn } from "../utils";
+import { useActiveOption, useCloseOnEscape } from "../useActiveOption";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -39,6 +40,8 @@ const Combobox = ({
   const [query, setQuery] = React.useState("");
   const containerRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const listId = React.useId();
 
   const selected = options.find((o) => o.value === value);
 
@@ -46,12 +49,24 @@ const Combobox = ({
     ? options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase()))
     : options;
 
+  const close = () => {
+    setOpen(false);
+    setQuery("");
+    clearActive();
+    triggerRef.current?.focus();
+  };
+
   const handleSelect = (option: ComboboxOption) => {
     if (option.disabled) return;
     onChange?.(option.value === value ? "" : option.value);
-    setOpen(false);
-    setQuery("");
+    close();
   };
+
+  const { active, clearActive, activeId, optionId, onKeyDown } = useActiveOption(
+    filtered,
+    handleSelect
+  );
+  useCloseOnEscape(open, close);
 
   React.useEffect(() => {
     if (!open) return;
@@ -59,11 +74,12 @@ const Combobox = ({
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
         setQuery("");
+        clearActive();
       }
     };
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
-  }, [open]);
+  }, [open, clearActive]);
 
   React.useEffect(() => {
     if (open) {
@@ -75,11 +91,13 @@ const Combobox = ({
     <div ref={containerRef} className={cn("relative w-full", className)}>
       {/* Trigger */}
       <button
+        ref={triggerRef}
         id={id}
         type="button"
         role="combobox"
         aria-expanded={open}
         aria-haspopup="listbox"
+        aria-controls={open ? listId : undefined}
         disabled={disabled}
         onClick={() => setOpen((prev) => !prev)}
         className={cn(
@@ -98,7 +116,6 @@ const Combobox = ({
       {/* Dropdown */}
       {open && (
         <div
-          role="listbox"
           className={cn(
             "absolute z-50 mt-1 w-full overflow-hidden rounded-md border border-border",
             "bg-popover text-popover-foreground shadow-md"
@@ -114,40 +131,56 @@ const Combobox = ({
               aria-label="Search options"
               placeholder={searchPlaceholder}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              aria-controls={listId}
+              aria-activedescendant={activeId}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                clearActive();
+              }}
+              onKeyDown={(e) => {
+                // Enter here picks an option. It must never submit the form around it.
+                if (e.key === "Enter") e.preventDefault();
+                onKeyDown(e);
+              }}
               className="flex h-10 w-full bg-transparent py-2 text-sm outline-none placeholder:text-muted-foreground"
             />
           </div>
 
           {/* Options list */}
-          <ul className="max-h-60 overflow-y-auto py-1">
-            {filtered.length === 0 ? (
-              <li className="px-3 py-2 text-sm text-muted-foreground">{emptyMessage}</li>
-            ) : (
-              filtered.map((option) => (
-                <li
-                  key={option.value}
-                  role="option"
-                  aria-selected={option.value === value}
-                  aria-disabled={option.disabled}
-                  onClick={() => handleSelect(option)}
+          {filtered.length === 0 && (
+            <p role="status" className="px-3 py-3 text-sm text-muted-foreground">
+              {emptyMessage}
+            </p>
+          )}
+          <ul
+            id={listId}
+            role="listbox"
+            aria-label={placeholder}
+            className={cn("max-h-60 overflow-y-auto", filtered.length > 0 && "py-1")}
+          >
+            {filtered.map((option, index) => (
+              <li
+                key={option.value}
+                id={optionId(index)}
+                role="option"
+                aria-selected={option.value === value}
+                aria-disabled={option.disabled}
+                onClick={() => handleSelect(option)}
+                className={cn(
+                  "flex cursor-pointer items-center gap-2 px-3 py-2 text-sm",
+                  option.disabled ? "cursor-not-allowed opacity-50" : "hover:bg-surface-muted",
+                  index === active && "bg-surface-muted"
+                )}
+              >
+                <Check
                   className={cn(
-                    "flex cursor-pointer items-center gap-2 px-3 py-2 text-sm",
-                    option.disabled
-                      ? "cursor-not-allowed opacity-50"
-                      : "hover:bg-accent hover:text-accent-foreground"
+                    "size-4 shrink-0",
+                    option.value === value ? "opacity-100" : "opacity-0"
                   )}
-                >
-                  <Check
-                    className={cn(
-                      "size-4 shrink-0",
-                      option.value === value ? "opacity-100" : "opacity-0"
-                    )}
-                  />
-                  {option.label}
-                </li>
-              ))
-            )}
+                />
+                {option.label}
+              </li>
+            ))}
           </ul>
         </div>
       )}

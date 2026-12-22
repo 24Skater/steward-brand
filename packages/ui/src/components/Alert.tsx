@@ -9,10 +9,10 @@ const alertVariants = cva(
     variants: {
       variant: {
         default: "bg-surface text-foreground border-border",
-        info: "bg-primary/10 text-primary border-primary/20 [&>svg]:text-primary",
-        success: "bg-success/10 text-success border-success/20 [&>svg]:text-success",
-        warning: "bg-warning/10 text-warning border-warning/20 [&>svg]:text-warning",
-        danger: "bg-danger/10 text-danger border-danger/20 [&>svg]:text-danger",
+        info: "bg-primary/10 text-foreground border-primary/40 [&>svg]:text-primary",
+        success: "bg-success/10 text-foreground border-success/40 [&>svg]:text-success",
+        warning: "bg-warning/10 text-foreground border-warning/40 [&>svg]:text-warning",
+        danger: "bg-danger/10 text-foreground border-danger/40 [&>svg]:text-danger",
       },
     },
     defaultVariants: {

@@ -25,6 +25,18 @@ const stewardPreset = {
           muted: "var(--st-surfaceMuted)",
         },
         border: "var(--st-border)",
+        input: "var(--st-border)",
+        popover: {
+          DEFAULT: "var(--st-surface)",
+          foreground: "var(--st-fg)",
+        },
+        chart: {
+          1: "var(--st-chart1, #b97f08)",
+          2: "var(--st-chart2, #2563eb)",
+          3: "var(--st-chart3, #0e9f6e)",
+          4: "var(--st-chart4, #7c5cd6)",
+          5: "var(--st-chart5, #d9573f)",
+        },
         primary: {
           DEFAULT: "var(--st-primary)",
           foreground: "var(--st-primaryFg)",
@@ -59,6 +71,7 @@ const stewardPreset = {
       fontFamily: {
         sans: ["var(--st-font-sans)"],
         mono: ["var(--st-font-mono)"],
+        display: ["var(--st-font-display)"],
       },
       fontSize: {
         display: ["var(--st-font-size-display)", { lineHeight: "var(--st-line-height-display)" }],

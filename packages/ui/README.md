@@ -48,6 +48,8 @@ export default {
 
 ## Components
 
+The [brand kit site](https://24skater.github.io/steward-brand/components/) has a page for every component, with live examples and options. The most used ones:
+
 ### Button
 
 ```tsx

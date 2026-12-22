@@ -31,7 +31,19 @@ export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
  * ```
  */
 const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
-  ({ className, value = 0, max = 100, showValue = false, size = "md", ...props }, ref) => {
+  (
+    {
+      className,
+      value = 0,
+      max = 100,
+      showValue = false,
+      size = "md",
+      "aria-label": ariaLabel,
+      "aria-labelledby": ariaLabelledby,
+      ...props
+    },
+    ref
+  ) => {
     const percentage = Math.min(100, Math.max(0, (value / max) * 100));
 
     const sizeClasses = {
@@ -44,10 +56,12 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
       <div className={cn("w-full", className)} ref={ref} {...props}>
         <div
           role="progressbar"
+          aria-label={ariaLabel ?? (ariaLabelledby ? undefined : "Progress")}
+          aria-labelledby={ariaLabelledby}
           aria-valuenow={value}
           aria-valuemin={0}
           aria-valuemax={max}
-          className={cn("w-full overflow-hidden rounded-full bg-surface-muted", sizeClasses[size])}
+          className={cn("w-full overflow-hidden rounded-full bg-border", sizeClasses[size])}
         >
           <div
             className="h-full bg-primary transition-all duration-300 ease-in-out rounded-full"
@@ -55,7 +69,9 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
           />
         </div>
         {showValue && (
-          <div className="mt-1 text-xs text-muted text-right">{Math.round(percentage)}%</div>
+          <div className="mt-1 text-xs text-muted-foreground text-right">
+            {Math.round(percentage)}%
+          </div>
         )}
       </div>
     );
