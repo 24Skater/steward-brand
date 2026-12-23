@@ -3,6 +3,7 @@
   "compilerOptions": {
     "types": ["vite/client", "node"],
     "paths": {
+      "@steward-apps/email-templates": ["../../packages/email-templates/src/index.ts"],
       "@steward-apps/ui": ["../../packages/ui/src/index.ts"],
       "@steward-apps/icons": ["../../packages/icons/src/index.tsx"]
     }

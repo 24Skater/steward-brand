@@ -762,6 +762,13 @@ export const examplesPage: PageEntry = {
   keywords: "mockups templates screens apps demo blocks",
 };
 
+export const emailsPage: PageEntry = {
+  path: "emails/",
+  title: "Emails",
+  description: "Welcome, receipt and password reset emails, ready to send.",
+  keywords: "email templates mail newsletter html message",
+};
+
 export const componentsPage: PageEntry = {
   path: "components/",
   title: "Components",
@@ -777,6 +784,7 @@ export const allPages: PageEntry[] = [
   ...foundationPages,
   componentsPage,
   examplesPage,
+  emailsPage,
   releasesPage,
   ...examples.map((example) => ({ ...example, path: examplePath(example.slug) })),
   ...components.map((c) => ({

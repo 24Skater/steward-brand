@@ -4,6 +4,7 @@ import {
   componentPath,
   components,
   componentsPage,
+  emailsPage,
   examplesPage,
   releasesPage,
   type PageEntry,
@@ -34,6 +35,7 @@ const pageLoaders: Record<string, () => Promise<PageModule>> = {
   "foundations/themes/": () => import("./pages/Themes"),
   [componentsPage.path]: () => import("./pages/ComponentsIndex"),
   [examplesPage.path]: () => import("./pages/ExamplesIndex"),
+  [emailsPage.path]: () => import("./pages/Emails"),
   [releasesPage.path]: () => import("./pages/Releases"),
 };
 
