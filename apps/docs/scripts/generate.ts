@@ -2,8 +2,9 @@
  * Builds the data the site shows from the real sources, so docs cannot drift:
  *   src/examples/*.tsx     -> example titles, descriptions and highlighted code
  *   packages/ui components -> props tables
+ *   packages/email-templates + src/emails -> email options and code
  *   packages/* /CHANGELOG  -> the releases page
- * Fails when a component file has no page, or a page has no examples.
+ * Fails when a component or email has no page, or a page has no examples.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -13,7 +14,8 @@ import { withCompilerOptions } from "react-docgen-typescript";
 import { createHighlighter } from "shiki";
 import ts from "typescript";
 import { components } from "../src/registry";
-import type { ComponentDoc, ExampleDoc, PropDoc, Release } from "../src/types";
+import { emails } from "../src/emailRegistry";
+import type { ComponentDoc, EmailDoc, ExampleDoc, PropDoc, Release } from "../src/types";
 
 const docsDir = fileURLToPath(new URL("..", import.meta.url));
 const repoDir = resolve(docsDir, "../..");
@@ -248,6 +250,65 @@ for (const file of readdirSync(examplesDir)) {
     problems.push(`${file} is not in the registry`);
 }
 
+// ── Emails ────────────────────────────────────────────────────────────────────
+
+const emailsDir = join(repoDir, "packages/email-templates/src");
+
+/** Reads a template's function name and options from its source. */
+function readEmail(slug: string): EmailDoc {
+  const path = join(emailsDir, `${slug}.ts`);
+  const source = ts.createSourceFile(path, read(path), ts.ScriptTarget.Latest, true);
+  const code = read(join(docsDir, `src/emails/${slug}.ts`)).trim();
+  const defaults = new Map<string, string>();
+  const findDefaults = (node: ts.Node): void => {
+    if (ts.isBindingElement(node) && node.initializer) {
+      defaults.set(node.name.getText(), node.initializer.getText().replace(/^["`]|["`]$/g, ""));
+    }
+    ts.forEachChild(node, findDefaults);
+  };
+  findDefaults(source);
+
+  const options = source.statements.find(ts.isInterfaceDeclaration);
+  return {
+    name: source.statements.find(ts.isFunctionDeclaration)?.name?.text ?? slug,
+    code,
+    html: highlight(code, "tsx"),
+    props: [...(options?.members ?? [])].filter(ts.isPropertySignature).map((member) => {
+      const name = member.name.getText();
+      const comment = ts.getJSDocCommentsAndTags(member)[0]?.comment;
+      return {
+        name,
+        type: member.type?.getText().replace(/\s+/g, " ") ?? "",
+        required: !member.questionToken,
+        defaultValue: defaults.get(name),
+        description: typeof comment === "string" ? comment : "",
+      };
+    }),
+  };
+}
+
+const emailDocs = emails.map(({ slug }) => ({ slug, doc: readEmail(slug) }));
+const isShared = ({ name }: PropDoc) =>
+  emailDocs.every(({ doc }) => doc.props.some((prop) => prop.name === name));
+
+writeFileSync(
+  join(outDir, "emails.json"),
+  JSON.stringify({
+    shared: emailDocs[0]?.doc.props.filter(isShared) ?? [],
+    emails: Object.fromEntries(
+      emailDocs.map(({ slug, doc }) => [
+        slug,
+        { ...doc, props: doc.props.filter((prop) => !isShared(prop)) },
+      ])
+    ),
+  })
+);
+
+for (const [, name] of read(join(emailsDir, "index.ts")).matchAll(/\b([a-z]\w*Email)\b/g)) {
+  if (!emailDocs.some(({ doc }) => doc.name === name))
+    problems.push(`${name} is not on the Emails page. Add it to src/emailRegistry.ts`);
+}
+
 // ── Snippets used by the guides ───────────────────────────────────────────────
 
 const snippets: Record<string, [string, string]> = {
@@ -295,6 +356,16 @@ export function WelcomeCard() {
     "css",
     `/* One product theme, chosen with <html data-product="chms"> */
 @import "@steward-apps/tokens/themes/chms";`,
+  ],
+  emailInstall: ["bash", "pnpm add @steward-apps/email-templates"],
+  emailSend: [
+    "tsx",
+    `await resend.emails.send({
+  from: "Grace Community Church <hello@example.com>",
+  to: "maria@example.com",
+  subject: "Welcome to Grace Community Church",
+  html, // from the template
+});`,
   ],
 };
 writeFileSync(

@@ -20,6 +20,15 @@ export interface ComponentDoc {
   props: { component: string; props: PropDoc[] }[];
 }
 
+export interface EmailDoc {
+  /** The function that makes it */
+  name: string;
+  code: string;
+  html: string;
+  /** Options only this email has */
+  props: PropDoc[];
+}
+
 export interface Release {
   package: string;
   /** Missing for work that has not been released */

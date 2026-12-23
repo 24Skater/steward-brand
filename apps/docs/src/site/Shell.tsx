@@ -43,6 +43,7 @@ const topLinks = [
   { label: "Foundations", path: "foundations/color/", section: "foundations/" },
   { label: "Components", path: "components/", section: "components/" },
   { label: "Examples", path: "examples/", section: "examples/" },
+  { label: "Emails", path: "emails/", section: "emails/" },
   { label: "Releases", path: "releases/", section: "releases/" },
 ];
 
@@ -161,6 +162,9 @@ const Footer = () => (
       </a>
       <a className="hover:text-foreground" href={href("examples/")}>
         Examples
+      </a>
+      <a className="hover:text-foreground" href={href("emails/")}>
+        Emails
       </a>
       <a className="hover:text-foreground" href={`${REPO_URL}/issues`}>
         Report a problem

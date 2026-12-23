@@ -51,7 +51,7 @@
 
 ## Design System in Action
 
-The **[brand kit site](https://24skater.github.io/steward-brand/)** has a page for every component, with live examples in light and dark, options, code and search. Its [examples](https://24skater.github.io/steward-brand/examples/) are whole app screens with a switch that explains each part. It also covers the foundations, product themes, [release history](https://24skater.github.io/steward-brand/releases/) and [how to use the kit for your own church](https://24skater.github.io/steward-brand/your-church/).
+The **[brand kit site](https://24skater.github.io/steward-brand/)** has a page for every component, with live examples in light and dark, options, code and search. Its [examples](https://24skater.github.io/steward-brand/examples/) are whole app screens with a switch that explains each part, and its [emails](https://24skater.github.io/steward-brand/emails/) are shown as they arrive. It also covers the foundations, product themes, [release history](https://24skater.github.io/steward-brand/releases/) and [how to use the kit for your own church](https://24skater.github.io/steward-brand/your-church/).
 
 The Congregation example, in light and dark:
 
@@ -458,6 +458,8 @@ Every component, with examples: [https://24skater.github.io/steward-brand/compon
 ---
 
 ## Email Templates
+
+See them on the [brand kit site](https://24skater.github.io/steward-brand/emails/).
 
 Framework-agnostic — every template returns a plain HTML string you pass directly to any email provider:
 

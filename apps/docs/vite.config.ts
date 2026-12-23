@@ -12,6 +12,10 @@ export default defineConfig({
     dedupe: ["react", "react-dom"],
     // Read library source directly, so the site always shows the current code.
     alias: [
+      {
+        find: /^@steward-apps\/email-templates$/,
+        replacement: fromRoot("packages/email-templates/src/index.ts"),
+      },
       { find: /^@steward-apps\/ui$/, replacement: fromRoot("packages/ui/src/index.ts") },
       { find: /^@steward-apps\/icons$/, replacement: fromRoot("packages/icons/src/index.tsx") },
     ],
