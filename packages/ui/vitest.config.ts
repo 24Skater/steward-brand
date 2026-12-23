@@ -12,7 +12,7 @@ export default defineConfig({
       provider: "v8",
       include: ["src/components/**"],
       exclude: ["src/__tests__/**"],
-      thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
+      thresholds: { lines: 95, functions: 95, branches: 95, statements: 95 },
     },
   },
 });
