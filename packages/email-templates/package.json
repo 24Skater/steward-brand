@@ -1,6 +1,6 @@
 {
   "name": "@steward-apps/email-templates",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "HTML email templates for the Steward ecosystem",
   "license": "MIT",
   "repository": {

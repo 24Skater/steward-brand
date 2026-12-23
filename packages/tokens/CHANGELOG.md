@@ -1,5 +1,17 @@
 # @steward-apps/tokens
 
+## 1.6.0
+
+### Minor Changes
+
+- eb302a5: Make faint text readable in every product theme (WCAG AA, 4.5:1).
+
+  - Links in the Congregation, CRM, point of sale, VBS and Website themes use the new `goldText` (`#7A5A10`). The old gold was 2.3 to 2.6:1.
+  - Sidebar section titles are brighter in the Congregation, Accounting, CRM and point of sale themes.
+  - Muted text is slightly darker in all but the Display theme, whose link blue is slightly darker instead.
+
+- 277f2a9: Focus rings are easy to see on light pages in every product theme, using the new `goldRing` color. The VBS theme puts navy text on its orange accent instead of white, which was too faint to read.
+
 ## 1.5.0
 
 ### Minor Changes
