@@ -6,6 +6,7 @@ type Theme = Record<string, string>;
 type Rgba = [number, number, number, number];
 
 const AA_TEXT = 4.5;
+const AA_CONTROL = 3;
 const src = join(import.meta.dirname, "../src");
 const read = (path: string) => JSON.parse(readFileSync(join(src, path), "utf-8"));
 
@@ -33,6 +34,9 @@ const textPairs = [
   ["sidebar-fg", "sidebar-bg"],
   ["sidebar-muted", "sidebar-bg"],
   ["sidebar-active-fg", "sidebar-active"],
+  ...["primary", "secondary", "accent", "success", "warning", "danger"].map(
+    (fill) => [`${fill}Fg`, fill] as const
+  ),
 ] as const;
 
 function resolve(value: string): string {
@@ -77,12 +81,18 @@ describe("contrast", () => {
 });
 
 describe.each(themes)("$name theme", ({ theme }) => {
-  it("keeps text readable on its backgrounds", () => {
-    const faint = textPairs
-      .filter(([text, on]) => theme[text] && theme[on])
-      .map(([text, on]) => ({ text, on, ratio: contrast(theme[text]!, theme[on]!) }))
-      .filter(({ ratio }) => ratio < AA_TEXT);
+  const tooFaint = (pairs: readonly (readonly [string, string])[], minimum: number) =>
+    pairs
+      .filter(([front, on]) => theme[front] && theme[on])
+      .map(([front, on]) => ({ front, on, ratio: contrast(theme[front]!, theme[on]!) }))
+      .filter(({ ratio }) => ratio < minimum);
 
-    expect(faint).toEqual([]);
+  it("keeps text readable on its backgrounds", () => {
+    expect(tooFaint(textPairs, AA_TEXT)).toEqual([]);
+  });
+
+  it("keeps the keyboard focus ring visible", () => {
+    const pairs = ["bg", "surface", "surfaceMuted"].map((on) => ["focusRing", on] as const);
+    expect(tooFaint(pairs, AA_CONTROL)).toEqual([]);
   });
 });

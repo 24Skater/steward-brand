@@ -164,7 +164,7 @@ Components consume tokens automatically via Tailwind v4 and the `tailwind.preset
 import { Button } from "@steward-apps/ui";
 
 // No manual token access needed — the component already uses --st-primary
-<Button variant="default">Save</Button>;
+<Button variant="primary">Save</Button>;
 ```
 
 ### Applying a Product Theme
@@ -250,7 +250,7 @@ Output lands in `packages/tokens/dist/`. Do not commit `dist/` — it is regener
 
 ## shadcn/ui Compatibility
 
-The token build also emits the standard shadcn/ui variable names (`--background`, `--foreground`, `--primary`, etc.) so Steward components stay compatible with the broader shadcn/ui ecosystem without requiring mapping.
+Tokens are also written without the `--st-` prefix (`--primary`, `--border`). Names shadcn/ui spells differently, such as `--background`, need a [short mapping](../packages/tokens/README.md#shadcnui-compatibility).
 
 ---
 

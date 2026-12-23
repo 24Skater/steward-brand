@@ -462,7 +462,8 @@ export interface SparklineProps {
  * <Sparkline aria-label="Attendance, rising" values={[210, 224, 219, 240]} />
  * ```
  */
-const Sparkline = ({ values, className, "aria-label": ariaLabel }: SparklineProps) => {
+const Sparkline = ({ values: given, className, "aria-label": ariaLabel }: SparklineProps) => {
+  const values = given.filter(Number.isFinite);
   const min = Math.min(...values);
   const range = Math.max(...values) - min || 1;
   // One value has no trend, so draw it flat.
@@ -513,32 +514,37 @@ export interface StatCardProps {
  * <StatCard label="Weekly giving" value="$12,480" change={8} changeLabel="vs last week" />
  * ```
  */
-const StatCard = ({ label, value, change, changeLabel, children, className }: StatCardProps) => (
-  <div
-    className={cn(
-      "flex items-end justify-between gap-4 rounded-lg border border-border bg-surface p-5 text-foreground shadow-sm",
-      className
-    )}
-  >
-    <div>
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight">{value}</p>
-      {change !== undefined && (
-        <p className="mt-1 text-xs text-muted-foreground">
-          <span className="font-medium text-foreground">
-            <span aria-hidden="true">{change > 0 ? "↑" : change < 0 ? "↓" : "→"} </span>
-            <span className="sr-only">
-              {change > 0 ? "Up " : change < 0 ? "Down " : "No change, "}
-            </span>
-            {Math.abs(change)}%
-          </span>{" "}
-          {changeLabel}
-        </p>
+const StatCard = ({ label, value, change, changeLabel, children, className }: StatCardProps) => {
+  // "5 up from 0" has no percentage, so there is nothing to show.
+  const percent = Number.isFinite(change) ? Math.round(change! * 10) / 10 : undefined;
+
+  return (
+    <div
+      className={cn(
+        "flex items-end justify-between gap-4 rounded-lg border border-border bg-surface p-5 text-foreground shadow-sm",
+        className
       )}
+    >
+      <div>
+        <p className="text-sm text-muted-foreground">{label}</p>
+        <p className="mt-1 text-2xl font-semibold tabular-nums tracking-tight">{value}</p>
+        {percent !== undefined && (
+          <p className="mt-1 text-xs text-muted-foreground">
+            <span className="font-medium text-foreground">
+              <span aria-hidden="true">{percent > 0 ? "↑" : percent < 0 ? "↓" : "→"} </span>
+              <span className="sr-only">
+                {percent > 0 ? "Up " : percent < 0 ? "Down " : "No change, "}
+              </span>
+              {Math.abs(percent)}%
+            </span>{" "}
+            {changeLabel}
+          </p>
+        )}
+      </div>
+      {children}
     </div>
-    {children}
-  </div>
-);
+  );
+};
 StatCard.displayName = "StatCard";
 
 export { BarChart, LineChart, DonutChart, Sparkline, StatCard };

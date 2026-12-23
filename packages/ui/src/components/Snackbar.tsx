@@ -5,6 +5,7 @@ import { Toast, ToastAction, ToastDescription, ToastProvider, ToastViewport } fr
 export interface SnackbarProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  /** A new text restarts the time. For JSX, set a new `key` on the Snackbar as well. */
   message: React.ReactNode;
   /** Text of the one optional button, such as "Undo" */
   actionLabel?: string;
@@ -43,27 +44,36 @@ const Snackbar = ({
   onAction,
   duration = 6000,
   position = "center",
-}: SnackbarProps) => (
-  <ToastProvider duration={duration}>
-    <Toast
-      open={open}
-      onOpenChange={onOpenChange}
-      className="border-transparent bg-foreground px-4 py-3 text-background"
+}: SnackbarProps) => {
+  const [shown, setShown] = React.useState({ open, count: 0 });
+  if (shown.open !== open) setShown({ open, count: shown.count + (open ? 1 : 0) });
+
+  return (
+    // A new key gives each message its own full time and its own announcement.
+    <ToastProvider
+      key={`${shown.count}-${typeof message === "string" ? message : ""}`}
+      duration={duration}
     >
-      <ToastDescription>{message}</ToastDescription>
-      {actionLabel && (
-        <ToastAction
-          altText={actionLabel}
-          onClick={onAction}
-          className="border-background/30 hover:bg-background/15"
-        >
-          {actionLabel}
-        </ToastAction>
-      )}
-    </Toast>
-    <ToastViewport className={cn("bottom-0 top-auto", positionClasses[position])} />
-  </ToastProvider>
-);
+      <Toast
+        open={open}
+        onOpenChange={onOpenChange}
+        className="border-transparent bg-foreground px-4 py-3 text-background"
+      >
+        <ToastDescription>{message}</ToastDescription>
+        {actionLabel && (
+          <ToastAction
+            altText={actionLabel}
+            onClick={onAction}
+            className="border-background/30 hover:bg-background/15"
+          >
+            {actionLabel}
+          </ToastAction>
+        )}
+      </Toast>
+      <ToastViewport className={cn("bottom-0 top-auto", positionClasses[position])} />
+    </ToastProvider>
+  );
+};
 Snackbar.displayName = "Snackbar";
 
 export { Snackbar };

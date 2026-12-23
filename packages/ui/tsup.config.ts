@@ -6,8 +6,9 @@ export default defineConfig({
   dts: true,
   clean: true,
   external: ["react", "react-dom"],
-  treeshake: true,
   sourcemap: true,
   minify: false,
   splitting: false,
+  // Next.js server components cannot load React context without this first line.
+  banner: { js: '"use client";' },
 });

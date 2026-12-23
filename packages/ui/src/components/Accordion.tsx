@@ -77,7 +77,7 @@ const AccordionItem = ({
         {title}
         <ChevronDown
           aria-hidden="true"
-          className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+          className="size-4 shrink-0 text-muted-foreground transition-transform [details[open]>summary>&]:rotate-180"
         />
       </summary>
       <div className="pb-4 text-sm leading-6 text-muted-foreground">{children}</div>

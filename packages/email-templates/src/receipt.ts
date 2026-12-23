@@ -12,22 +12,7 @@ import {
   emailFooterStyles,
   inlineStyles,
 } from "./shared/email-theme.js";
-
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function safeUrl(url: string): string {
-  if (/^(https?:|mailto:)/i.test(url.trim())) {
-    return escapeHtml(url);
-  }
-  return "#";
-}
+import { escapeHtml, safeImageUrl, safeUrl } from "./shared/escape.js";
 
 export interface ReceiptEmailProps {
   /** Organization name */
@@ -115,7 +100,7 @@ export function receiptEmail(props: ReceiptEmailProps): string {
           <!-- Header -->
           <tr>
             <td style="${emailHeaderStyles}">
-              ${logoUrl ? `<img src="${safeUrl(logoUrl)}" alt="${safeOrgName}" height="40" style="display: block; margin-bottom: 16px;">` : ""}
+              ${logoUrl ? `<img src="${safeImageUrl(logoUrl)}" alt="${safeOrgName}" height="40" style="display: block; margin-bottom: 16px;">` : ""}
               <h1 style="${inlineStyles({ margin: "0", fontSize: emailTheme.fontSizes.h2, fontWeight: "600", color: emailTheme.colors.navy })}">
                 Receipt
               </h1>

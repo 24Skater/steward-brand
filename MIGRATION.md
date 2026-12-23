@@ -63,34 +63,34 @@ Apps activate their theme by adding `data-product="<product>"` to `<html>`.
 
 All tokens are prefixed `--st-`. The full list:
 
-| Token               | Description                  | Example value                  |
-| ------------------- | ---------------------------- | ------------------------------ |
-| `--st-bg`           | Page background              | `#F9FAFB`                      |
-| `--st-fg`           | Body text                    | `#111827`                      |
-| `--st-surface`      | Card / panel background      | `#FFFFFF`                      |
-| `--st-surfaceMuted` | Subtle background            | `#F3F4F6`                      |
-| `--st-border`       | Default border               | `#D1D5DB`                      |
-| `--st-primary`      | Brand primary (Kingdom Gold) | `#E8B847`                      |
-| `--st-primaryFg`    | Text on primary              | `#0D1B2E`                      |
-| `--st-secondary`    | Secondary action             | `#F9FAFB`                      |
-| `--st-secondaryFg`  | Text on secondary            | `#111827`                      |
-| `--st-accent`       | Product accent               | varies per product             |
-| `--st-accentFg`     | Text on accent               | varies per product             |
-| `--st-muted`        | Muted text                   | `#6B7280`                      |
-| `--st-mutedFg`      | Muted text foreground        | `#374151`                      |
-| `--st-danger`       | Destructive state            | `#DC2626`                      |
-| `--st-dangerFg`     | Text on danger               | `#FFFFFF`                      |
-| `--st-focusRing`    | Focus outline                | `#E8B847`                      |
-| `--st-link`         | Link color                   | `#C49A2E`                      |
-| `--st-font-sans`    | Sans-serif font stack        | `Inter, system-ui, sans-serif` |
-| `--st-font-display` | Display font (headings)      | `Georgia, serif`               |
-| `--st-font-mono`    | Monospace font               | `JetBrains Mono, monospace`    |
-| `--st-radius-sm`    | Small border radius          | `0.25rem`                      |
-| `--st-radius-md`    | Medium border radius         | `0.375rem`                     |
-| `--st-radius-lg`    | Large border radius          | `0.5rem`                       |
-| `--st-shadow-sm`    | Small shadow                 | `0 1px 2px ...`                |
-| `--st-shadow-md`    | Medium shadow                | `0 4px 6px ...`                |
-| `--st-shadow-lg`    | Large shadow                 | `0 10px 15px ...`              |
+| Token               | Description                  | Example value                       |
+| ------------------- | ---------------------------- | ----------------------------------- |
+| `--st-bg`           | Page background              | `#F8FAFC`                           |
+| `--st-fg`           | Body text                    | `#0B1220`                           |
+| `--st-surface`      | Card / panel background      | `#FFFFFF`                           |
+| `--st-surfaceMuted` | Subtle background            | `#F8FAFC`                           |
+| `--st-border`       | Default border               | `#E2E8F0`                           |
+| `--st-primary`      | Brand primary (Kingdom Gold) | `#E8B847`                           |
+| `--st-primaryFg`    | Text on primary              | `#0B1220`                           |
+| `--st-secondary`    | Secondary action             | `#334155`                           |
+| `--st-secondaryFg`  | Text on secondary            | `#FFFFFF`                           |
+| `--st-accent`       | Product accent               | varies per product                  |
+| `--st-accentFg`     | Text on accent               | varies per product                  |
+| `--st-muted`        | Muted text                   | `#64748B`                           |
+| `--st-mutedFg`      | Muted text foreground        | `#334155`                           |
+| `--st-danger`       | Destructive state            | `#DC2626`                           |
+| `--st-dangerFg`     | Text on danger               | `#FFFFFF`                           |
+| `--st-focusRing`    | Focus outline                | `#2563EB`                           |
+| `--st-link`         | Link color                   | `#2563EB`                           |
+| `--st-font-sans`    | Sans-serif font stack        | `Inter, system-ui, ...`             |
+| `--st-font-display` | Display font (headings)      | `Georgia, Times New Roman, serif`   |
+| `--st-font-mono`    | Monospace font               | `ui-monospace, SFMono-Regular, ...` |
+| `--st-radius-sm`    | Small border radius          | `6px`                               |
+| `--st-radius-md`    | Medium border radius         | `10px`                              |
+| `--st-radius-lg`    | Large border radius          | `16px`                              |
+| `--st-shadow-sm`    | Small shadow                 | `0px 1px 2px 0px #0000000D`         |
+| `--st-shadow-md`    | Medium shadow                | `0px 4px 6px -1px #0000001A`        |
+| `--st-shadow-lg`    | Large shadow                 | `0px 10px 15px -3px #0000001A`      |
 
 ---
 
@@ -114,28 +114,8 @@ Each product activates a theme by:
 
 ### 1. Install the package
 
-Since `@steward-apps/tokens` is not yet published to npm, copy the built dist into node_modules:
-
-**Windows (PowerShell):**
-
-```powershell
-$src = "C:\path\to\steward-brand\packages\tokens"
-$dst = ".\node_modules\@steward-apps\tokens"
-New-Item -ItemType Directory -Force -Path $dst | Out-Null
-Copy-Item -Recurse -Force "$src\dist" "$dst\dist"
-Copy-Item -Force "$src\package.json" "$dst\package.json"
-```
-
-Once npm-published, this becomes:
-
 ```bash
-pnpm add @steward-apps/tokens@1.0.0
-```
-
-Then add to `package.json`:
-
-```json
-"@steward-apps/tokens": "1.0.0"
+pnpm add @steward-apps/tokens
 ```
 
 ### 2. Update globals.css

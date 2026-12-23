@@ -230,10 +230,8 @@ export default function Table() {
         </div>
       </Feature>
       <Snackbar
-        key={moved && `${moved.id}-${moved.stage}`}
         position="right"
         open={moved !== dismissed}
-        // An older message's timer keeps running, so each one may only close itself.
         onOpenChange={(open) => !open && setDismissed(moved)}
         message={
           moved &&

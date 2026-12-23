@@ -3,7 +3,7 @@
  *   src/examples/*.tsx     -> example titles, descriptions and highlighted code
  *   packages/ui components -> props tables
  *   packages/* /CHANGELOG  -> the releases page
- * Fails when a component has no page, or a page has no examples.
+ * Fails when a component file has no page, or a page has no examples.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -129,6 +129,52 @@ const variantDescriptions: Record<string, string> = {
   size: "How big it is",
 };
 
+// Radix parts share prop names, and the parser hands one part's docs to another.
+const propOverrides: Record<string, Partial<PropDoc>> = {
+  "TabsTrigger.value": { required: true, description: "Which TabsContent this opens" },
+  "Toast.duration": { description: "Milliseconds before it closes by itself" },
+};
+
+/**
+ * The parser also mixes defaults between components in one file, so read both
+ * facts from the source: `Component.prop` -> default, `Interface.prop` -> required.
+ */
+const ownDefaults = new Map<string, string>();
+const ownRequired = new Map<string, boolean>();
+for (const file of uiFiles) {
+  const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+  const addDefaults = (component: string, node: ts.Node): void => {
+    if (!ts.isArrowFunction(node) && !ts.isFunctionDeclaration(node)) {
+      ts.forEachChild(node, (child) => addDefaults(component, child));
+      return;
+    }
+    const pattern = node.parameters[0]?.name;
+    if (!pattern || !ts.isObjectBindingPattern(pattern)) return;
+    for (const element of pattern.elements) {
+      const value = element.initializer;
+      if (!value) continue;
+      const prop = (element.propertyName ?? element.name).getText().replace(/"/g, "");
+      ownDefaults.set(
+        `${component}.${prop}`,
+        ts.isStringLiteral(value) ? value.text : value.getText()
+      );
+    }
+  };
+  for (const statement of source.statements) {
+    if (ts.isInterfaceDeclaration(statement)) {
+      for (const member of statement.members) {
+        const prop = member.name?.getText().replace(/"/g, "");
+        ownRequired.set(`${statement.name.text}.${prop}`, !member.questionToken);
+      }
+    } else if (ts.isFunctionDeclaration(statement) && statement.name) {
+      addDefaults(statement.name.text, statement);
+    } else if (ts.isVariableStatement(statement)) {
+      for (const { name, initializer } of statement.declarationList.declarations)
+        if (initializer) addDefaults(name.getText(), initializer);
+    }
+  }
+}
+
 const propsByComponent = new Map<string, PropDoc[]>();
 for (const doc of parser.parse(uiFiles)) {
   const props = Object.values(doc.props)
@@ -156,10 +202,11 @@ for (const doc of parser.parse(uiFiles)) {
             : prop.type.raw && isUnion && /=>/.test(prop.type.raw)
               ? prop.type.raw
               : type,
-        required: prop.required,
-        defaultValue: prop.defaultValue?.value ?? undefined,
+        required: ownRequired.get(`${prop.parent?.name}.${prop.name}`) ?? prop.required,
+        defaultValue: ownDefaults.get(`${doc.displayName}.${prop.name}`),
         description:
           prop.description.replace(/\s+/g, " ") || (variantDescriptions[prop.name] ?? ""),
+        ...propOverrides[`${doc.displayName}.${prop.name}`],
       };
     })
     .sort((a, b) => Number(b.required) - Number(a.required));
@@ -354,7 +401,6 @@ function readPending(): Release[] {
 writeFileSync(join(outDir, "releases.json"), JSON.stringify(readReleases()));
 
 if (problems.length > 0) {
-  console.error(`Docs are out of step with the library:\n- ${problems.join("\n- ")}`);
-  process.exit(1);
+  throw new Error(`Docs are out of step with the library:\n- ${problems.join("\n- ")}`);
 }
 console.log(`Generated ${components.length} component pages.`);

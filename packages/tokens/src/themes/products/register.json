@@ -10,7 +10,7 @@
     "border": "#D1D5DB",
 
     "link": "{color.brand.goldText}",
-    "focusRing": "{color.brand.gold}",
+    "focusRing": "{color.brand.goldRing}",
 
     "muted": "#636A78",
     "mutedFg": "#374151",

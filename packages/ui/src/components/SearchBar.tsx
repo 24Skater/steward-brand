@@ -62,7 +62,6 @@ const SearchBar = React.forwardRef<HTMLInputElement, SearchBarProps>(
       <input
         ref={ref}
         type="search"
-        aria-label={placeholder}
         placeholder={placeholder}
         value={value}
         disabled={disabled}

@@ -123,12 +123,10 @@ const AuthPanel = ({
           <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
         )}
         {dots > 1 && (
-          <div className="flex gap-2" role="tablist" aria-label="Slide indicators">
+          <div className="flex gap-2" role="img" aria-label={`Slide ${activeDot + 1} of ${dots}`}>
             {Array.from({ length: dots }).map((_, i) => (
               <span
                 key={i}
-                role="tab"
-                aria-selected={i === activeDot}
                 className={cn(
                   "block w-2 h-2 rounded-full transition-colors",
                   i === activeDot ? "bg-foreground" : "bg-border"

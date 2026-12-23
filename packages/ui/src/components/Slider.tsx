@@ -41,6 +41,7 @@ const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
       marks,
       id,
       className,
+      style,
       ...props
     },
     ref
@@ -78,6 +79,7 @@ const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
           }}
           style={{
             background: `linear-gradient(to right, var(--st-primary) ${percent}%, var(--st-border) ${percent}%)`,
+            ...style,
           }}
           className={cn(
             "block h-2 w-full cursor-pointer appearance-none rounded-full",
@@ -93,8 +95,8 @@ const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
             aria-hidden="true"
             className="mt-2 flex justify-between text-xs text-muted-foreground"
           >
-            {marks.map((mark) => (
-              <span key={mark}>{mark}</span>
+            {marks.map((mark, index) => (
+              <span key={index}>{mark}</span>
             ))}
           </div>
         )}

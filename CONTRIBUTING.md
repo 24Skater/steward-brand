@@ -199,7 +199,7 @@ When modifying design tokens:
 This project follows the governance model described in [GOVERNANCE.md](./GOVERNANCE.md). The key points for contributors:
 
 - **Design tokens** are maintainer-controlled. Changes to `tokens.dtcg.json` require maintainer approval. Open an issue first to discuss.
-- **UI components** are welcome via PR. Include a Storybook story and an accessibility note with your PR.
+- **UI components** are welcome via PR. Include examples in `apps/docs/src/examples/`, tests and an accessibility note with your PR.
 - **Icons** are submitted as a PR with source SVG. Icons are reviewed for visual consistency (1.5px stroke, consistent padding) and security (no embedded scripts) before merge.
 - **Bug fixes** are always welcome. No prior issue needed for obvious bugs.
 - **Breaking changes** require 90 days notice. Do not open a PR that renames `--st-*` tokens, removes a component, or changes required props without first opening a discussion issue.

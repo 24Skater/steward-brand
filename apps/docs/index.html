@@ -16,6 +16,12 @@
   </head>
   <body>
     <div id="root"><!--app--></div>
+    <script>
+      // Example screens are prerendered in light and carry their own theme.
+      document.querySelectorAll("[data-panel]").forEach(function (panel) {
+        panel.dataset.theme = document.documentElement.dataset.theme;
+      });
+    </script>
     <script type="module" src="/src/entry-client.tsx"></script>
   </body>
 </html>

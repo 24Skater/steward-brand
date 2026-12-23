@@ -45,14 +45,11 @@ const Combobox = ({
 
   const selected = options.find((o) => o.value === value);
 
-  const filtered = query.trim()
-    ? options.filter((o) => o.label.toLowerCase().includes(query.toLowerCase()))
-    : options;
+  const search = query.trim().toLowerCase();
+  const filtered = options.filter((o) => o.label.toLowerCase().includes(search));
 
   const close = () => {
-    setOpen(false);
-    setQuery("");
-    clearActive();
+    dismiss();
     triggerRef.current?.focus();
   };
 
@@ -66,20 +63,21 @@ const Combobox = ({
     filtered,
     handleSelect
   );
+  const dismiss = React.useCallback(() => {
+    setOpen(false);
+    setQuery("");
+    clearActive();
+  }, [clearActive]);
   useCloseOnEscape(open, close);
 
   React.useEffect(() => {
     if (!open) return;
     const handleOutside = (e: MouseEvent) => {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
-        setOpen(false);
-        setQuery("");
-        clearActive();
-      }
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) dismiss();
     };
     document.addEventListener("mousedown", handleOutside);
     return () => document.removeEventListener("mousedown", handleOutside);
-  }, [open, clearActive]);
+  }, [open, dismiss]);
 
   React.useEffect(() => {
     if (open) {
@@ -88,7 +86,15 @@ const Combobox = ({
   }, [open]);
 
   return (
-    <div ref={containerRef} className={cn("relative w-full", className)}>
+    <div
+      ref={containerRef}
+      className={cn("relative w-full", className)}
+      onBlur={(e) => {
+        // Pressing a row moves focus to nothing, or to a dialog around this; stay open for both.
+        const next = e.relatedTarget;
+        if (next && !e.currentTarget.contains(next) && !next.contains(e.currentTarget)) dismiss();
+      }}
+    >
       {/* Trigger */}
       <button
         ref={triggerRef}
@@ -99,7 +105,7 @@ const Combobox = ({
         aria-haspopup="listbox"
         aria-controls={open ? listId : undefined}
         disabled={disabled}
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() => (open ? close() : setOpen(true))}
         className={cn(
           "flex h-10 w-full items-center justify-between rounded-md border border-input",
           "bg-background px-3 py-2 text-sm text-foreground shadow-sm",

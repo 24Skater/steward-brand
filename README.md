@@ -110,8 +110,8 @@ Tokens are written once in [DTCG format](https://design-tokens.github.io/communi
 
 ```mermaid
 graph LR
-    A["src/tokens/base.json<br/>color · space · radius · shadow"] --> B["build-tokens.ts"]
-    C["src/themes/products/*.json<br/>chms · accounting · crm · register · vbs · website"] --> B
+    A["src/tokens.dtcg.json<br/>color · space · radius · shadow"] --> B["build-tokens.ts"]
+    C["src/themes/products/*.json<br/>one file per product"] --> B
     B --> D["dist/tokens.css<br/>:root CSS variables"]
     B --> E["dist/tokens.js<br/>JS / TS map"]
     B --> F["dist/themes/*.css<br/>per-product overrides"]
@@ -188,7 +188,7 @@ One token foundation, six product surfaces. Each theme scopes a handful of CSS v
 Apply a theme with one import and one attribute:
 
 ```html
-<link rel="stylesheet" href="@steward-apps/tokens/dist/themes/chms.css" />
+<link rel="stylesheet" href="@steward-apps/tokens/themes/chms" />
 <body data-product="chms">
   <!-- all --st-* variables now reflect the ChMS palette -->
 </body>
@@ -210,7 +210,7 @@ Apply a theme with one import and one attribute:
 **Requirements:** Node.js 20+ · pnpm 9+
 
 ```bash
-git clone https://github.com/steward-org/steward-brand.git
+git clone https://github.com/24Skater/steward-brand.git
 cd steward-brand
 pnpm install && pnpm build
 ```
@@ -249,7 +249,7 @@ pnpm add @steward-apps/email-templates
 @import "@steward-apps/tokens/dist/tokens.css";
 
 /* 2. Optional: load a product theme */
-@import "@steward-apps/tokens/dist/themes/chms.css";
+@import "@steward-apps/tokens/themes/chms";
 ```
 
 ```tsx
@@ -274,11 +274,11 @@ function StatCard({ label, value }: { label: string; value: string }) {
 Or import the typed JavaScript map:
 
 ```ts
-import tokens from "@steward-apps/tokens";
+import { tokens } from "@steward-apps/tokens";
 
 tokens.color.brand.gold; // "#E8B847"
 tokens.color.brand.navy; // "#0D1B2E"
-tokens.space.lg; // "1.5rem"
+tokens.spacing["6"]; // "24px"
 ```
 
 Configure Tailwind to reference the same variables:
@@ -290,6 +290,17 @@ import stewardPreset from "@steward-apps/ui/tailwind.preset";
 export default {
   presets: [stewardPreset],
 };
+```
+
+Then load it from your stylesheet:
+
+```css
+/* app.css */
+@import "@steward-apps/ui/styles";
+
+/* Tailwind v4: load the preset, and scan the library for class names */
+@config "../tailwind.config.js";
+@source "../node_modules/@steward-apps/ui/dist";
 ```
 
 ---
@@ -468,9 +479,10 @@ const welcome = welcomeEmail({
 const receipt = receiptEmail({
   organizationName: "Grace Community Church",
   recipientName: "John",
-  amount: 150,
-  date: "2024-06-15",
-  transactionId: "TXN-4521",
+  receiptNumber: "RCP-4521",
+  date: "June 15, 2026",
+  items: [{ description: "General fund", amount: "$150.00" }],
+  total: "$150.00",
 });
 
 // Password reset
@@ -482,15 +494,17 @@ const reset = passwordResetEmail({
   supportEmail: "help@gracechurch.com",
 });
 
+// Every value is escaped, so names and messages are shown as plain text.
+
 // Pass to any provider — Resend, Postmark, SendGrid, Nodemailer, etc.
 await resend.emails.send({ to, subject, html: welcome });
 ```
 
-| Template       | Function               | Required props                                           |
-| -------------- | ---------------------- | -------------------------------------------------------- |
-| Welcome        | `welcomeEmail()`       | `organizationName` · `recipientName` · `ctaUrl`          |
-| Giving Receipt | `receiptEmail()`       | `organizationName` · `recipientName` · `amount` · `date` |
-| Password Reset | `passwordResetEmail()` | `organizationName` · `recipientName` · `resetUrl`        |
+| Template       | Function               | Required props                                                                      |
+| -------------- | ---------------------- | ----------------------------------------------------------------------------------- |
+| Welcome        | `welcomeEmail()`       | `organizationName` · `recipientName` · `ctaUrl`                                     |
+| Giving Receipt | `receiptEmail()`       | `organizationName` · `recipientName` · `receiptNumber` · `date` · `items` · `total` |
+| Password Reset | `passwordResetEmail()` | `organizationName` · `recipientName` · `resetUrl`                                   |
 
 ---
 

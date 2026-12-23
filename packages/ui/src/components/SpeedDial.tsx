@@ -56,7 +56,7 @@ const SpeedDial = ({
       side={side}
       sideOffset={12}
       className={cn(
-        "flex min-w-0 gap-3 overflow-visible border-0 bg-transparent p-0 shadow-none",
+        "flex max-h-none min-w-0 gap-3 overflow-visible border-0 bg-transparent p-0 shadow-none",
         side === "left" || side === "right" ? "flex-row" : "flex-col"
       )}
     >

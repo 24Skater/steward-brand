@@ -44,7 +44,8 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
     },
     ref
   ) => {
-    const percentage = Math.min(100, Math.max(0, (value / max) * 100));
+    const current = Math.min(max, Math.max(0, value));
+    const percentage = max > 0 ? (current / max) * 100 : 0;
 
     const sizeClasses = {
       sm: "h-1",
@@ -58,7 +59,7 @@ const Progress = React.forwardRef<HTMLDivElement, ProgressProps>(
           role="progressbar"
           aria-label={ariaLabel ?? (ariaLabelledby ? undefined : "Progress")}
           aria-labelledby={ariaLabelledby}
-          aria-valuenow={value}
+          aria-valuenow={current}
           aria-valuemin={0}
           aria-valuemax={max}
           className={cn("w-full overflow-hidden rounded-full bg-border", sizeClasses[size])}

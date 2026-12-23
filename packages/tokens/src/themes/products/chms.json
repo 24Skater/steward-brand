@@ -15,7 +15,7 @@
     "accentFg": "{color.neutral.warmSurface}",
 
     "link": "{color.brand.goldText}",
-    "focusRing": "{color.brand.gold}",
+    "focusRing": "{color.brand.goldRing}",
 
     "muted": "#5D6B7D",
     "mutedFg": "#3D4F66",

@@ -11,6 +11,7 @@ import {
   emailFooterStyles,
   inlineStyles,
 } from "./shared/email-theme.js";
+import { escapeHtml, safeImageUrl, safeUrl } from "./shared/escape.js";
 
 export interface PasswordResetEmailProps {
   /** Organization name */
@@ -41,7 +42,7 @@ export function passwordResetEmail(props: PasswordResetEmailProps): string {
   } = props;
 
   const expiryText =
-    expiresInMinutes >= 60
+    expiresInMinutes >= 60 && expiresInMinutes % 60 === 0
       ? `${expiresInMinutes / 60} hour${expiresInMinutes / 60 !== 1 ? "s" : ""}`
       : `${expiresInMinutes} minute${expiresInMinutes !== 1 ? "s" : ""}`;
 
@@ -51,7 +52,7 @@ export function passwordResetEmail(props: PasswordResetEmailProps): string {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reset your password — ${organizationName}</title>
+  <title>Reset your password — ${escapeHtml(organizationName)}</title>
 </head>
 <body style="${emailWrapperStyles}">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="${emailWrapperStyles}">
@@ -62,7 +63,7 @@ export function passwordResetEmail(props: PasswordResetEmailProps): string {
           <!-- Header -->
           <tr>
             <td style="${emailHeaderStyles}">
-              ${logoUrl ? `<img src="${logoUrl}" alt="${organizationName}" height="40" style="display: block; margin-bottom: 16px;">` : ""}
+              ${logoUrl ? `<img src="${safeImageUrl(logoUrl)}" alt="${escapeHtml(organizationName)}" height="40" style="display: block; margin-bottom: 16px;">` : ""}
               <h1 style="${inlineStyles({ margin: "0", fontSize: emailTheme.fontSizes.h1, fontWeight: "600", color: emailTheme.colors.navy })}">
                 Reset your password
               </h1>
@@ -73,10 +74,10 @@ export function passwordResetEmail(props: PasswordResetEmailProps): string {
           <tr>
             <td style="padding: ${emailTheme.spacing.lg} 0;">
               <p style="${inlineStyles({ margin: "0 0 16px", fontSize: emailTheme.fontSizes.body })}">
-                Hi ${recipientName},
+                Hi ${escapeHtml(recipientName)},
               </p>
               <p style="${inlineStyles({ margin: "0 0 24px", fontSize: emailTheme.fontSizes.body })}">
-                We received a request to reset the password for your ${organizationName} account.
+                We received a request to reset the password for your ${escapeHtml(organizationName)} account.
                 Click the button below to choose a new password. This link will expire in <strong>${expiryText}</strong>.
               </p>
 
@@ -84,7 +85,7 @@ export function passwordResetEmail(props: PasswordResetEmailProps): string {
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="center" style="padding: ${emailTheme.spacing.lg} 0;">
-                    <a href="${resetUrl}" style="${emailButtonStyles("primary")}">
+                    <a href="${safeUrl(resetUrl)}" style="${emailButtonStyles("primary")}">
                       Reset Password
                     </a>
                   </td>
@@ -109,8 +110,8 @@ export function passwordResetEmail(props: PasswordResetEmailProps): string {
                 If the button above doesn't work, copy and paste this URL into your browser:
               </p>
               <p style="${inlineStyles({ margin: "4px 0 0", fontSize: emailTheme.fontSizes.small, wordBreak: "break-all" })}">
-                <a href="${resetUrl}" style="${inlineStyles({ color: emailTheme.colors.blue })}">
-                  ${resetUrl}
+                <a href="${safeUrl(resetUrl)}" style="${inlineStyles({ color: emailTheme.colors.blue })}">
+                  ${escapeHtml(resetUrl)}
                 </a>
               </p>
             </td>
@@ -119,9 +120,9 @@ export function passwordResetEmail(props: PasswordResetEmailProps): string {
           <!-- Footer -->
           <tr>
             <td style="${emailFooterStyles}">
-              <p style="margin: 0 0 8px;">${organizationName}</p>
-              ${organizationAddress ? `<p style="margin: 0 0 8px;">${organizationAddress}</p>` : ""}
-              ${supportEmail ? `<p style="margin: 0;">Need help? <a href="mailto:${supportEmail}" style="color: ${emailTheme.colors.blue};">${supportEmail}</a></p>` : ""}
+              <p style="margin: 0 0 8px;">${escapeHtml(organizationName)}</p>
+              ${organizationAddress ? `<p style="margin: 0 0 8px;">${escapeHtml(organizationAddress)}</p>` : ""}
+              ${supportEmail ? `<p style="margin: 0;">Need help? <a href="mailto:${escapeHtml(supportEmail)}" style="color: ${emailTheme.colors.blue};">${escapeHtml(supportEmail)}</a></p>` : ""}
             </td>
           </tr>
 

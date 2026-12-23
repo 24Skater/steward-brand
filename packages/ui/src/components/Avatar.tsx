@@ -39,14 +39,33 @@ Avatar.displayName = "Avatar";
 
 export interface AvatarImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {}
 
+/** Covers the fallback once loaded. Shows nothing while there is no picture to show. */
 const AvatarImage = React.forwardRef<HTMLImageElement, AvatarImageProps>(
-  ({ className, ...props }, ref) => (
-    <img
-      ref={ref}
-      className={cn("aspect-square h-full w-full object-cover", className)}
-      {...props}
-    />
-  )
+  ({ className, src, onError, ...props }, ref) => {
+    const imageRef = React.useRef<HTMLImageElement>(null);
+    const [failedSrc, setFailedSrc] = React.useState<string>();
+    React.useImperativeHandle(ref, () => imageRef.current as HTMLImageElement);
+
+    React.useEffect(() => {
+      // A server-rendered image can fail before React is listening for errors.
+      const image = imageRef.current;
+      if (image?.complete && image.naturalWidth === 0) setFailedSrc(src);
+    }, [src]);
+
+    if (!src || src === failedSrc) return null;
+    return (
+      <img
+        ref={imageRef}
+        src={src}
+        className={cn("absolute inset-0 aspect-square h-full w-full object-cover", className)}
+        onError={(event) => {
+          setFailedSrc(src);
+          onError?.(event);
+        }}
+        {...props}
+      />
+    );
+  }
 );
 AvatarImage.displayName = "AvatarImage";
 

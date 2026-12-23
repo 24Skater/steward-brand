@@ -32,7 +32,8 @@ const buttonVariants = cva(
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   /**
-   * Render as a child component (for custom link elements)
+   * Put the button's look on the child, such as a link. The child keeps its own
+   * content, so `loading` shows no spinner here.
    */
   asChild?: boolean;
   /**
@@ -54,14 +55,29 @@ export interface ButtonProps
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, loading, children, disabled, ...props }, ref) => {
     const Comp = asChild ? Slot : "button";
+    const isInactive = disabled || loading;
+    // Links have no disabled state of their own, so stop their clicks here.
+    const inactiveChildProps = asChild &&
+      isInactive && {
+        "aria-disabled": true,
+        onClickCapture: (event: React.MouseEvent) => {
+          event.preventDefault();
+          event.stopPropagation();
+        },
+      };
     return (
       <Comp
-        className={cn(buttonVariants({ variant, size, className }))}
+        className={cn(
+          buttonVariants({ variant, size, className }),
+          inactiveChildProps && "pointer-events-none opacity-50"
+        )}
         ref={ref}
-        disabled={disabled || loading}
+        disabled={isInactive}
+        aria-busy={loading || undefined}
         {...props}
+        {...inactiveChildProps}
       >
-        {loading ? (
+        {loading && !asChild ? (
           <>
             <svg
               className="animate-spin"
